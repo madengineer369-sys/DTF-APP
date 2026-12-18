@@ -22,23 +22,28 @@
         extend: {
           colors: {
             brand: {
-              50: '#eff6ff',
-              100: '#dbeafe',
-              200: '#bfdbfe',
-              300: '#1d4ed8',
-              400: '#60a5fa',
-              500: '#2563eb',
-              600: '#2563eb',
-              700: '#1e40af',
-              800: '#1e3a8a',
-              900: '#172554',
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              300: '#6ee7b7',
+              400: '#34d399',
+              500: '#0CD56F',
+              600: '#0CD56F',
+              700: '#099e52',
+              800: '#07783e',
+              900: '#044d28',
+            },
+            peach: {
+              400: '#FDBE9A',
+              500: '#FDBE9A',
+              600: '#e89b70',
             },
             dark: {
-              950: '#000000',
-              900: '#050811',
-              850: '#0b101c',
-              800: '#111827',
-              700: '#1f2937'
+              950: '#011016',
+              900: '#071A21',
+              850: '#081E26',
+              800: '#0A222B',
+              700: '#10313D'
             }
           },
           fontFamily: {
@@ -65,7 +70,7 @@
   <!-- Instant Theme Initialization Script (Prevents Flickering) -->
   <script>
     (function() {
-      var theme = localStorage.getItem('blackstone_site_theme') || 'light';
+      var theme = localStorage.getItem('blackstone_chrome_theme') || 'dark';
       if (theme === 'light') {
         document.documentElement.classList.add('light');
         document.documentElement.classList.remove('dark');
@@ -78,28 +83,32 @@
 </head>
 
 <body
-  class="bg-black text-slate-100 font-sans antialiased selection:bg-blue-600 selection:text-white min-h-screen flex flex-col">
+  class="bg-[#011016] text-[#F2F5F6] font-sans antialiased selection:bg-[#0CD56F] selection:text-[#011016] min-h-screen flex flex-col relative overflow-x-hidden">
+
+  <!-- Ambient Lighting Orbs -->
+  <div class="ambient-orb-emerald fixed -top-32 -left-32 w-[500px] h-[500px] opacity-20 pointer-events-none z-0"></div>
+  <div class="ambient-orb-peach fixed bottom-0 -right-32 w-[450px] h-[450px] opacity-15 pointer-events-none z-0"></div>
 
   <!-- ======================================================== -->
   <!-- ADMIN PIN AUTHENTICATION GATEWAY                         -->
   <!-- ======================================================== -->
-  <div id="adminAuthLockScreen" class="fixed inset-0 bg-black/95 backdrop-blur-md z-[100] flex items-center justify-center p-4">
-    <div class="bg-dark-900 border border-[#2563eb]/40 rounded-3xl w-full max-w-sm p-6 space-y-5 text-center shadow-2xl relative overflow-hidden">
-      <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#2563eb] to-[#1d4ed8] mx-auto flex items-center justify-center text-black shadow-lg shadow-[#2563eb]/25">
+  <div id="adminAuthLockScreen" class="fixed inset-0 bg-[#011016]/95 backdrop-blur-md z-[100] flex items-center justify-center p-4">
+    <div class="chrome-card rounded-3xl w-full max-w-sm p-6 space-y-5 text-center shadow-2xl relative overflow-hidden">
+      <div class="w-14 h-14 rounded-2xl btn-chrome-primary mx-auto flex items-center justify-center text-[#011016] shadow-lg shadow-[#0CD56F]/25">
         <i data-lucide="shield-check" class="w-7 h-7"></i>
       </div>
       <div>
-        <h3 class="font-black text-white text-base tracking-wide">BLACKSTONE ADMIN OS</h3>
-        <p class="text-xs text-slate-400 mt-1">Enter 4-digit Owner PIN to open Admin Panel</p>
+        <h3 class="chrome-heading font-black text-base tracking-wide">BLACKSTONE <span class="accent-emerald">ADMIN OS</span></h3>
+        <p class="text-xs text-[#9cb2ba] mt-1">Enter 4-digit Owner PIN to open Admin Panel</p>
       </div>
       <form onsubmit="verifyDashboardPin(event)" class="space-y-4">
-        <input id="dashboardPinInput" type="password" inputmode="numeric" maxlength="8" autofocus placeholder="••••" class="w-full px-4 py-3 rounded-2xl bg-black border border-slate-700 text-center text-2xl tracking-[0.4em] font-mono font-bold text-white focus:outline-none focus:border-[#2563eb] shadow-inner">
-        <button type="submit" class="w-full py-3 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-black font-black text-xs uppercase tracking-wider shadow-lg shadow-[#2563eb]/25 transition">
+        <input id="dashboardPinInput" type="password" inputmode="numeric" maxlength="8" autofocus placeholder="••••" class="w-full px-4 py-3 rounded-2xl bg-[#011016] border border-white/15 text-center text-2xl tracking-[0.4em] font-mono font-bold text-[#F2F5F6] focus:outline-none focus:border-[#0CD56F] shadow-inner">
+        <button type="submit" class="w-full py-3 rounded-xl btn-chrome-primary text-[#011016] font-black text-xs uppercase tracking-wider shadow-lg shadow-[#0CD56F]/25 transition">
           Unlock Admin Panel
         </button>
       </form>
       <div class="pt-2">
-        <a href="list.html" class="text-xs text-slate-500 hover:text-[#2563eb] font-medium transition">← Back to Storefront</a>
+        <a href="list.html" class="text-xs text-[#9cb2ba] hover:text-[#0CD56F] font-medium transition">← Back to Storefront</a>
       </div>
     </div>
   </div>
@@ -107,70 +116,69 @@
   <!-- ======================================================== -->
   <!-- TOP STUDIO NAV & SYSTEM ANNOUNCEMENT                     -->
   <!-- ======================================================== -->
-  <header class="bg-black border-b border-slate-900 sticky top-0 z-40 backdrop-blur-md">
+  <header class="chrome-navbar sticky top-0 z-40">
     <div class="max-w-[1550px] mx-auto px-4 py-2.5 flex items-center justify-between text-xs">
       <!-- Left: Brand badge & Quick links -->
       <div class="flex items-center gap-3">
         <span
-          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#2563eb]/15 border border-[#2563eb]/30 text-[#2563eb] font-bold tracking-wider uppercase text-[10px]">
-          <span class="w-2 h-2 rounded-full bg-[#2563eb] animate-pulse"></span>
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#0CD56F]/10 border border-[#0CD56F]/30 text-[#0CD56F] font-bold tracking-wider uppercase text-[10px]">
+          <span class="w-2 h-2 rounded-full bg-[#0CD56F] animate-pulse"></span>
           Blackstone 2K26 Production OS
         </span>
-        <span class="text-slate-600 hidden md:inline">•</span>
-        <span class="text-slate-400 hidden lg:inline">Founder: <strong class="text-white">Rajshekhar
+        <span class="text-white/20 hidden md:inline">•</span>
+        <span class="text-[#9cb2ba] hidden lg:inline">Founder: <strong class="text-[#F2F5F6]">Rajshekhar
             Chaurasiya</strong></span>
       </div>
 
       <!-- Center / Right: Cross-App Storefront Links & Theme Toggle -->
       <div class="flex items-center gap-2">
         <!-- Dark / Light Theme Toggle -->
-        <div class="bg-blue-50 p-0.5 rounded-lg border border-blue-100 flex items-center text-xs" id="adminTopThemeToggle">
+        <div class="chrome-surface p-0.5 rounded-lg flex items-center text-xs" id="adminTopThemeToggle">
           <button type="button" onclick="setSiteTheme('dark')" id="adminThemeDarkBtn"
-            class="px-2 py-1 rounded-md font-semibold transition flex items-center gap-1 text-slate-500 hover:text-blue-600 text-[11px]" title="Dark Theme">
+            class="px-2 py-1 rounded-md font-black transition flex items-center gap-1 bg-[#0CD56F] text-[#011016] text-[11px] shadow-sm" title="Dark Chrome Theme">
             <i data-lucide="moon" class="w-3 h-3"></i>
             <span class="hidden sm:inline">Dark</span>
           </button>
           <button type="button" onclick="setSiteTheme('light')" id="adminThemeLightBtn"
-            class="px-2 py-1 rounded-md font-black transition flex items-center gap-1 bg-blue-600 text-white text-[11px] shadow-sm" title="Light Theme">
-            <i data-lucide="sun" class="w-3 h-3 text-amber-400"></i>
+            class="px-2 py-1 rounded-md font-semibold transition flex items-center gap-1 text-[#9cb2ba] hover:text-[#F2F5F6] text-[11px]" title="Light Surface Mode">
+            <i data-lucide="sun" class="w-3 h-3 text-[#FDBE9A]"></i>
             <span class="hidden sm:inline">Light</span>
           </button>
         </div>
 
         <a href="list.html"
-          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-dark-850 hover:bg-dark-800 text-slate-300 hover:text-white border border-slate-800 transition">
-          <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-[#2563eb]"></i>
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#071A21] hover:bg-[#0A222B] text-[#F2F5F6] border border-white/10 hover:border-[#0CD56F]/40 transition">
+          <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-[#0CD56F]"></i>
           <span class="font-medium">Stickers Store</span>
         </a>
         <a href="customdtf.html"
-          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-dark-850 hover:bg-dark-800 text-slate-300 hover:text-white border border-slate-800 transition">
-          <i data-lucide="shirt" class="w-3.5 h-3.5 text-[#2563eb]"></i>
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#071A21] hover:bg-[#0A222B] text-[#F2F5F6] border border-white/10 hover:border-[#FDBE9A]/40 transition">
+          <i data-lucide="shirt" class="w-3.5 h-3.5 text-[#FDBE9A]"></i>
           <span class="font-medium">Custom Apparel</span>
         </a>
       </div>
     </div>
   </header>
 
-  <div class="flex-1 flex overflow-hidden">
+  <div class="flex-1 flex overflow-hidden relative z-10">
     <!-- ======================================================== -->
     <!-- SIDEBAR NAVIGATION                                       -->
     <!-- ======================================================== -->
     <aside id="sidebarNavContainer"
-      class="w-64 bg-black border-r border-slate-800 flex flex-col shrink-0 transition-all duration-300 z-30 lg:flex hidden">
+      class="w-64 bg-[#011016]/90 backdrop-blur-md border-r border-white/10 flex flex-col shrink-0 transition-all duration-300 z-30 lg:flex hidden">
       <!-- Brand Header -->
-      <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+      <div class="p-4 border-b border-white/10 flex items-center justify-between">
         <div class="flex items-center gap-3">
           <div
-            class="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#2563eb] to-[#1d4ed8] flex items-center justify-center font-black text-black text-base shadow-lg shadow-[#2563eb]/20 shrink-0">
+            class="w-10 h-10 rounded-xl btn-chrome-primary flex items-center justify-center font-black text-[#011016] text-base shadow-lg shadow-[#0CD56F]/20 shrink-0">
             BS
           </div>
           <div class="min-w-0">
-            <h1 id="sidebarStoreName" class="font-extrabold text-white text-xs tracking-wide truncate">BLACKSTONE DTF
-              STUDIO</h1>
-            <p class="text-[10px] text-[#2563eb] font-mono font-bold">2K26 PRINT SUITE</p>
+            <h1 id="sidebarStoreName" class="chrome-heading font-extrabold text-xs tracking-wide truncate">BLACKSTONE <span class="accent-emerald">DTF</span></h1>
+            <p class="text-[10px] text-[#FDBE9A] font-mono font-bold">2K26 CHROME SUITE</p>
           </div>
         </div>
-        <button onclick="toggleMobileNav()" class="lg:hidden text-slate-400 hover:text-white p-1">
+        <button onclick="toggleMobileNav()" class="lg:hidden text-[#9cb2ba] hover:text-[#F2F5F6] p-1">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -178,90 +186,90 @@
       <!-- Navigation Tabs Menu -->
       <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
         <button id="nav-overview" onclick="switchTab('overview')"
-          class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold bg-[#2563eb]/15 text-white border border-[#2563eb]/40 shadow-sm transition">
+          class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold bg-[#0CD56F]/15 text-[#F2F5F6] border border-[#0CD56F]/40 shadow-sm transition">
           <div class="flex items-center gap-2.5">
-            <i data-lucide="layout-dashboard" class="w-4 h-4 text-[#2563eb]"></i>
+            <i data-lucide="layout-dashboard" class="w-4 h-4 text-[#0CD56F]"></i>
             <span>Overview & Pulse</span>
           </div>
         </button>
 
         <button id="nav-orders" onclick="switchTab('orders')"
-          class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/50 transition">
+          class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-[#9cb2ba] hover:text-[#F2F5F6] hover:bg-white/5 transition">
           <div class="flex items-center gap-2.5">
-            <i data-lucide="printer" class="w-4 h-4 text-[#2563eb]"></i>
+            <i data-lucide="printer" class="w-4 h-4 text-[#0CD56F]"></i>
             <span>Orders & RIP Queue</span>
           </div>
           <span id="navBadgeOrders"
-            class="px-1.5 py-0.5 rounded-md bg-[#2563eb] text-white font-mono text-[10px] font-black">5</span>
+            class="px-1.5 py-0.5 rounded-md badge-chrome-emerald font-mono text-[10px] font-black">5</span>
         </button>
 
         <button id="nav-products" onclick="switchTab('products')"
-          class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/50 transition">
+          class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-[#9cb2ba] hover:text-[#F2F5F6] hover:bg-white/5 transition">
           <div class="flex items-center gap-2.5">
-            <i data-lucide="layers" class="w-4 h-4 text-cyan-400"></i>
+            <i data-lucide="layers" class="w-4 h-4 text-[#FDBE9A]"></i>
             <span>Stickers & Apparel Catalog</span>
           </div>
         </button>
 
         <a href="admin.html"
-          class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold text-[#2563eb] hover:text-[#1d4ed8] hover:bg-[#2563eb]/10 border border-[#2563eb]/30 transition">
+          class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold text-[#0CD56F] hover:bg-[#0CD56F]/10 border border-[#0CD56F]/30 transition">
           <div class="flex items-center gap-2.5">
-            <i data-lucide="upload-cloud" class="w-4 h-4 text-[#2563eb]"></i>
+            <i data-lucide="upload-cloud" class="w-4 h-4 text-[#0CD56F]"></i>
             <span>Admin Upload Studio</span>
           </div>
-          <span class="text-[10px] px-1.5 py-0.5 rounded bg-[#2563eb]/20 text-[#2563eb] font-mono font-bold">Upload</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded badge-chrome-peach font-mono font-bold">Upload</span>
         </a>
 
         <button id="nav-pricing" onclick="switchTab('pricing')"
-          class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/50 transition">
+          class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-[#9cb2ba] hover:text-[#F2F5F6] hover:bg-white/5 transition">
           <div class="flex items-center gap-2.5">
-            <i data-lucide="calculator" class="w-4 h-4 text-cyan-400"></i>
+            <i data-lucide="calculator" class="w-4 h-4 text-[#FDBE9A]"></i>
             <span>22" Gang Sheet Builder</span>
           </div>
         </button>
 
         <button id="nav-website" onclick="switchTab('website')"
-          class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/50 transition">
+          class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-[#9cb2ba] hover:text-[#F2F5F6] hover:bg-white/5 transition">
           <div class="flex items-center gap-2.5">
-            <i data-lucide="globe" class="w-4 h-4 text-indigo-400"></i>
+            <i data-lucide="globe" class="w-4 h-4 text-[#0CD56F]"></i>
             <span>Storefront CMS & Links</span>
           </div>
         </button>
 
         <button id="nav-inventory" onclick="switchTab('inventory')"
-          class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/50 transition">
+          class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-[#9cb2ba] hover:text-[#F2F5F6] hover:bg-white/5 transition">
           <div class="flex items-center gap-2.5">
-            <i data-lucide="box" class="w-4 h-4 text-emerald-400"></i>
+            <i data-lucide="box" class="w-4 h-4 text-[#FDBE9A]"></i>
             <span>DTF Consumables & Stock</span>
           </div>
         </button>
 
         <button id="nav-supabase" onclick="switchTab('supabase')"
-          class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/50 transition">
+          class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-[#9cb2ba] hover:text-[#F2F5F6] hover:bg-white/5 transition">
           <div class="flex items-center gap-2.5">
-            <i data-lucide="database" class="w-4 h-4 text-[#2563eb]"></i>
+            <i data-lucide="database" class="w-4 h-4 text-[#0CD56F]"></i>
             <span>Supabase Cloud Link</span>
           </div>
-          <span class="w-2 h-2 rounded-full bg-slate-600"></span>
+          <span class="w-2 h-2 rounded-full bg-[#0CD56F]"></span>
         </button>
       </nav>
 
       <!-- Sidebar Footer -->
-      <div class="p-3 border-t border-slate-800 space-y-2 bg-black">
-        <div class="p-2.5 rounded-xl bg-dark-900 border border-slate-800 text-[11px] space-y-1.5">
-          <div class="flex items-center justify-between text-slate-400">
+      <div class="p-3 border-t border-white/10 space-y-2 bg-[#011016]/90">
+        <div class="p-2.5 rounded-xl bg-[#071A21] border border-white/10 text-[11px] space-y-1.5">
+          <div class="flex items-center justify-between text-[#9cb2ba]">
             <span>RIP Status:</span>
-            <span class="text-[#2563eb] font-bold font-mono">ONLINE (i3200)</span>
+            <span class="text-[#0CD56F] font-bold font-mono">ONLINE (i3200)</span>
           </div>
-          <div class="flex items-center justify-between text-slate-400">
+          <div class="flex items-center justify-between text-[#9cb2ba]">
             <span>Film Width:</span>
-            <span class="text-white font-mono">22" Roll (60cm)</span>
+            <span class="text-[#F2F5F6] font-mono">22" Roll (60cm)</span>
           </div>
         </div>
 
         <button onclick="openStorefrontPreviewModal()"
-          class="w-full py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs font-semibold text-slate-200 hover:text-white border border-slate-800 flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="external-link" class="w-3.5 h-3.5 text-[#2563eb]"></i>
+          class="w-full py-2 px-3 rounded-xl bg-[#071A21] hover:bg-[#0A222B] text-xs font-semibold text-[#F2F5F6] border border-white/15 hover:border-[#0CD56F]/40 flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="external-link" class="w-3.5 h-3.5 text-[#0CD56F]"></i>
           <span>Live Storefront Preview</span>
         </button>
 
@@ -276,20 +284,20 @@
     <!-- ======================================================== -->
     <!-- MAIN CONTENT AREA                                        -->
     <!-- ======================================================== -->
-    <main class="flex-1 flex flex-col min-w-0 bg-dark-900 overflow-y-auto">
+    <main class="flex-1 flex flex-col min-w-0 bg-transparent overflow-y-auto">
 
       <!-- Top Workspace Bar (Fixed width aligned) -->
-      <div class="border-b border-slate-800 bg-black/80 backdrop-blur sticky top-0 z-20">
+      <div class="border-b border-white/10 bg-[#011016]/80 backdrop-blur-md sticky top-0 z-20">
         <div class="max-w-[1550px] mx-auto p-4 sm:p-6 pb-4 flex flex-wrap items-center justify-between gap-4">
           <div class="flex items-center gap-3">
             <button onclick="toggleMobileNav()"
-              class="lg:hidden p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-300">
+              class="lg:hidden p-2 rounded-lg bg-[#071A21] border border-white/15 text-[#F2F5F6]">
               <i data-lucide="menu" class="w-5 h-5"></i>
             </button>
             <div>
-              <h2 id="pageHeaderTitle" class="text-lg sm:text-xl font-black text-white tracking-tight">Blackstone DTF
+              <h2 id="pageHeaderTitle" class="chrome-heading text-lg sm:text-xl font-black tracking-tight">Blackstone DTF
                 Production Pulse & Overview</h2>
-              <p id="pageHeaderSubtitle" class="text-xs text-slate-400">Real-time orders, gang sheet print queue, and
+              <p id="pageHeaderSubtitle" class="text-xs text-[#9cb2ba]">Real-time orders, gang sheet print queue, and
                 commercial DTF telemetry</p>
             </div>
           </div>
@@ -297,47 +305,47 @@
           <!-- Quick Controls -->
           <div class="flex items-center gap-2 sm:gap-3">
             <!-- Workspace Dark / Light Theme Toggle -->
-            <div class="bg-blue-50 p-1 rounded-lg border border-blue-100 flex items-center text-xs" id="adminWsThemeToggle">
+            <div class="chrome-surface p-1 rounded-lg flex items-center text-xs" id="adminWsThemeToggle">
               <button type="button" id="adminWsDarkBtn" onclick="setSiteTheme('dark')"
-                class="px-2.5 py-1 rounded-md font-semibold transition flex items-center gap-1.5 text-slate-500 hover:text-blue-600">
+                class="px-2.5 py-1 rounded-md font-black transition flex items-center gap-1.5 bg-[#0CD56F] text-[#011016] shadow-sm">
                 <i data-lucide="moon" class="w-3.5 h-3.5"></i>
                 <span class="hidden sm:inline">Dark</span>
               </button>
               <button type="button" id="adminWsLightBtn" onclick="setSiteTheme('light')"
-                class="px-2.5 py-1 rounded-md font-black transition flex items-center gap-1.5 bg-blue-600 text-white shadow-sm">
-                <i data-lucide="sun" class="w-3.5 h-3.5 text-amber-400"></i>
+                class="px-2.5 py-1 rounded-md font-semibold transition flex items-center gap-1.5 text-[#9cb2ba] hover:text-[#F2F5F6]">
+                <i data-lucide="sun" class="w-3.5 h-3.5 text-[#FDBE9A]"></i>
                 <span class="hidden sm:inline">Light</span>
               </button>
             </div>
 
             <!-- Currency Toggle -->
-            <div class="bg-white p-1 rounded-lg border border-slate-200 flex items-center text-xs">
+            <div class="chrome-surface p-1 rounded-lg flex items-center text-xs">
               <button id="currBtnINR" onclick="setCurrency('INR')"
-                class="px-2.5 py-1 rounded-md font-black transition bg-blue-600 text-white shadow-sm">₹ INR</button>
+                class="px-2.5 py-1 rounded-md font-black transition bg-[#0CD56F] text-[#011016] shadow-sm">₹ INR</button>
               <button id="currBtnUSD" onclick="setCurrency('USD')"
-                class="px-2.5 py-1 rounded-md font-semibold transition text-slate-600 hover:text-blue-600">$ USD</button>
+                class="px-2.5 py-1 rounded-md font-semibold transition text-[#9cb2ba] hover:text-[#F2F5F6]">$ USD</button>
             </div>
 
             <!-- Quick Action Buttons -->
             <a href="admin.html"
-              class="px-3.5 py-1.5 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-black font-black text-xs shadow-md shadow-[#2563eb]/20 flex items-center gap-1.5 transition">
-              <i data-lucide="upload-cloud" class="w-3.5 h-3.5 text-black"></i>
+              class="px-3.5 py-1.5 rounded-lg btn-chrome-primary text-[#011016] font-black text-xs flex items-center gap-1.5 transition">
+              <i data-lucide="upload-cloud" class="w-3.5 h-3.5 text-[#011016]"></i>
               <span>Admin Upload</span>
             </a>
 
             <button onclick="openNewOrderModal()"
-              class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-[#2563eb]/40 text-[#2563eb] hover:text-white font-bold text-xs shadow-md flex items-center gap-1.5 transition">
+              class="px-3.5 py-1.5 rounded-lg btn-chrome-secondary text-[#011016] font-bold text-xs flex items-center gap-1.5 transition">
               <i data-lucide="plus" class="w-3.5 h-3.5"></i>
               <span class="hidden sm:inline">New</span> Order
             </button>
 
             <button onclick="syncAllStateToSupabase()" title="Sync data to Supabase"
-              class="p-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-[#2563eb] border border-slate-800 transition">
+              class="p-2 rounded-lg bg-[#071A21] hover:bg-[#0A222B] text-[#0CD56F] border border-white/10 transition">
               <i data-lucide="refresh-cw" class="w-4 h-4"></i>
             </button>
 
             <button onclick="exportFullDatabaseJSON()" title="Download Backup JSON"
-              class="p-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-cyan-400 border border-slate-800 transition">
+              class="p-2 rounded-lg bg-[#071A21] hover:bg-[#0A222B] text-[#FDBE9A] border border-white/10 transition">
               <i data-lucide="download" class="w-4 h-4"></i>
             </button>
           </div>
@@ -355,73 +363,73 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <!-- Revenue -->
             <div
-              class="p-4 rounded-2xl bg-dark-850 border border-slate-800 relative overflow-hidden group hover:border-[#2563eb]/40 transition">
+              class="chrome-card p-4 rounded-2xl relative overflow-hidden group transition">
               <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-semibold text-slate-400">Total Studio Revenue</span>
-                <div class="w-8 h-8 rounded-lg bg-[#2563eb]/10 text-[#2563eb] flex items-center justify-center">
+                <span class="text-xs font-semibold text-[#9cb2ba]">Total Studio Revenue</span>
+                <div class="w-8 h-8 rounded-lg bg-[#0CD56F]/15 text-[#0CD56F] flex items-center justify-center">
                   <i data-lucide="indian-rupee" class="w-4 h-4"></i>
                 </div>
               </div>
-              <div id="kpiTotalRevenue" class="text-2xl font-black text-white font-mono tracking-tight">₹0</div>
-              <p id="kpiOrderCountSub" class="text-[11px] text-[#2563eb] font-medium mt-1">0 active orders</p>
+              <div id="kpiTotalRevenue" class="text-2xl font-black text-[#F2F5F6] font-mono tracking-tight">₹0</div>
+              <p id="kpiOrderCountSub" class="text-[11px] text-[#0CD56F] font-medium mt-1">0 active orders</p>
             </div>
 
             <!-- Pending Artwork -->
             <div
-              class="p-4 rounded-2xl bg-dark-850 border border-slate-800 relative overflow-hidden group hover:border-cyan-500/40 transition">
+              class="chrome-card p-4 rounded-2xl relative overflow-hidden group transition">
               <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-semibold text-slate-400">Pending Artwork Preflight</span>
-                <div class="w-8 h-8 rounded-lg bg-cyan-500/10 text-cyan-400 flex items-center justify-center">
+                <span class="text-xs font-semibold text-[#9cb2ba]">Pending Artwork Preflight</span>
+                <div class="w-8 h-8 rounded-lg bg-[#FDBE9A]/15 text-[#FDBE9A] flex items-center justify-center">
                   <i data-lucide="alert-triangle" class="w-4 h-4"></i>
                 </div>
               </div>
-              <div id="kpiPendingArtwork" class="text-2xl font-black text-white font-mono tracking-tight">0 Files</div>
-              <p class="text-[11px] text-cyan-400 font-medium mt-1">Requires 300 DPI preflight</p>
+              <div id="kpiPendingArtwork" class="text-2xl font-black text-[#F2F5F6] font-mono tracking-tight">0 Files</div>
+              <p class="text-[11px] text-[#FDBE9A] font-medium mt-1">Requires 300 DPI preflight</p>
             </div>
 
             <!-- Print Queue Length -->
             <div
-              class="p-4 rounded-2xl bg-dark-850 border border-slate-800 relative overflow-hidden group hover:border-[#2563eb]/40 transition">
+              class="chrome-card p-4 rounded-2xl relative overflow-hidden group transition">
               <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-semibold text-slate-400">Print Queue Length</span>
-                <div class="w-8 h-8 rounded-lg bg-[#2563eb]/10 text-[#2563eb] flex items-center justify-center">
+                <span class="text-xs font-semibold text-[#9cb2ba]">Print Queue Length</span>
+                <div class="w-8 h-8 rounded-lg bg-[#0CD56F]/15 text-[#0CD56F] flex items-center justify-center">
                   <i data-lucide="printer" class="w-4 h-4"></i>
                 </div>
               </div>
-              <div id="kpiQueueLength" class="text-2xl font-black text-white font-mono tracking-tight">0 Linear Ft</div>
-              <p class="text-[11px] text-[#2563eb] font-medium mt-1">22" Roll Continuous Feed</p>
+              <div id="kpiQueueLength" class="text-2xl font-black text-[#F2F5F6] font-mono tracking-tight">0 Linear Ft</div>
+              <p class="text-[11px] text-[#0CD56F] font-medium mt-1">22" Roll Continuous Feed</p>
             </div>
 
             <!-- Active Catalog Products -->
             <div
-              class="p-4 rounded-2xl bg-dark-850 border border-slate-800 relative overflow-hidden group hover:border-pink-500/40 transition">
+              class="chrome-card p-4 rounded-2xl relative overflow-hidden group transition">
               <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-semibold text-slate-400">Live Catalog SKUs</span>
-                <div class="w-8 h-8 rounded-lg bg-pink-500/10 text-pink-400 flex items-center justify-center">
+                <span class="text-xs font-semibold text-[#9cb2ba]">Live Catalog SKUs</span>
+                <div class="w-8 h-8 rounded-lg bg-[#FDBE9A]/15 text-[#FDBE9A] flex items-center justify-center">
                   <i data-lucide="package-check" class="w-4 h-4"></i>
                 </div>
               </div>
-              <div id="kpiActiveProducts" class="text-2xl font-black text-white font-mono tracking-tight">0 Products
+              <div id="kpiActiveProducts" class="text-2xl font-black text-[#F2F5F6] font-mono tracking-tight">0 Products
               </div>
-              <p class="text-[11px] text-pink-400 font-medium mt-1">Ready for direct customer checkout</p>
+              <p class="text-[11px] text-[#FDBE9A] font-medium mt-1">Ready for direct customer checkout</p>
             </div>
           </div>
 
           <!-- Revenue & Production Chart -->
-          <div class="p-5 rounded-2xl bg-dark-850 border border-slate-800 space-y-4">
+          <div class="chrome-card p-5 rounded-2xl space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h3 class="text-sm font-bold text-white flex items-center gap-2">
-                  <i data-lucide="trending-up" class="w-4 h-4 text-[#2563eb]"></i>
+                <h3 class="text-sm font-bold text-[#F2F5F6] flex items-center gap-2">
+                  <i data-lucide="trending-up" class="w-4 h-4 text-[#0CD56F]"></i>
                   Production Volume & Sales Velocity
                 </h3>
-                <p class="text-xs text-slate-400">Daily revenue and total linear feet printed</p>
+                <p class="text-xs text-[#9cb2ba]">Daily revenue and total linear feet printed</p>
               </div>
-              <div class="flex items-center gap-1.5 bg-black p-1 rounded-lg border border-slate-800 text-xs">
+              <div class="flex items-center gap-1.5 bg-[#011016] p-1 rounded-lg border border-white/10 text-xs">
                 <button onclick="updateChartTimeframe(7)"
-                  class="px-2.5 py-1 rounded font-semibold text-white bg-slate-800">7 Days</button>
+                  class="px-2.5 py-1 rounded font-black text-[#011016] bg-[#0CD56F]">7 Days</button>
                 <button onclick="updateChartTimeframe(30)"
-                  class="px-2.5 py-1 rounded font-semibold text-slate-400 hover:text-white">30 Days</button>
+                  class="px-2.5 py-1 rounded font-semibold text-[#9cb2ba] hover:text-[#F2F5F6]">30 Days</button>
               </div>
             </div>
             <div class="h-64 sm:h-72 w-full">
@@ -437,20 +445,20 @@
           <!-- Split Layout: Recent Orders + Low Consumables Stock -->
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <!-- Recent Orders Mini Table (2 cols) -->
-            <div class="lg:col-span-2 p-5 rounded-2xl bg-dark-850 border border-slate-800 space-y-3">
+            <div class="lg:col-span-2 chrome-card p-5 rounded-2xl space-y-3">
               <div class="flex items-center justify-between">
-                <h3 class="text-sm font-bold text-white flex items-center gap-2">
-                  <i data-lucide="clock" class="w-4 h-4 text-[#2563eb]"></i>
+                <h3 class="text-sm font-bold text-[#F2F5F6] flex items-center gap-2">
+                  <i data-lucide="clock" class="w-4 h-4 text-[#0CD56F]"></i>
                   Recent Production Orders
                 </h3>
                 <button onclick="switchTab('orders')"
-                  class="text-xs text-[#2563eb] hover:text-[#1d4ed8] font-semibold flex items-center gap-1">
+                  class="text-xs text-[#0CD56F] hover:text-[#FDBE9A] font-semibold flex items-center gap-1 transition">
                   View All Orders →
                 </button>
               </div>
               <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs">
-                  <thead class="text-[11px] uppercase tracking-wider text-slate-400 border-b border-slate-800">
+                  <thead class="text-[11px] uppercase tracking-wider text-[#9cb2ba] border-b border-white/10">
                     <tr>
                       <th class="py-2.5 px-3">Order</th>
                       <th class="py-2.5 px-3">Customer / Job</th>
@@ -458,7 +466,7 @@
                       <th class="py-2.5 px-3 text-right">Total</th>
                     </tr>
                   </thead>
-                  <tbody id="overviewRecentOrdersBody" class="divide-y divide-slate-800/60 font-medium">
+                  <tbody id="overviewRecentOrdersBody" class="divide-y divide-white/10 font-medium">
                     <!-- Dynamic -->
                   </tbody>
                 </table>
@@ -466,15 +474,15 @@
             </div>
 
             <!-- Consumables Quick Telemetry (1 col) -->
-            <div class="p-5 rounded-2xl bg-dark-850 border border-slate-800 space-y-4 flex flex-col justify-between">
+            <div class="chrome-card p-5 rounded-2xl space-y-4 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between mb-3">
-                  <h3 class="text-sm font-bold text-white flex items-center gap-2">
-                    <i data-lucide="alert-circle" class="w-4 h-4 text-cyan-400"></i>
+                  <h3 class="text-sm font-bold text-[#F2F5F6] flex items-center gap-2">
+                    <i data-lucide="alert-circle" class="w-4 h-4 text-[#FDBE9A]"></i>
                     Consumables Status
                   </h3>
                   <button onclick="restockAllLowItems()"
-                    class="text-[11px] text-[#2563eb] hover:underline font-semibold">
+                    class="text-[11px] text-[#0CD56F] hover:underline font-semibold">
                     Restock All
                   </button>
                 </div>
@@ -483,7 +491,7 @@
                 </div>
               </div>
               <button onclick="switchTab('inventory')"
-                class="w-full py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 hover:text-white transition text-center">
+                class="w-full py-2 px-3 rounded-xl bg-[#011016] hover:bg-[#0A222B] border border-white/15 text-xs font-semibold text-[#F2F5F6] transition text-center">
                 Manage Full Inventory & Raw Stock →
               </button>
             </div>
@@ -496,42 +504,42 @@
         <section id="tab-orders" class="space-y-6 hidden">
           <!-- Filters & Action Toolbar -->
           <div
-            class="p-4 rounded-2xl bg-dark-850 border border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            class="chrome-card p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3">
             <!-- Search -->
             <div class="relative flex-1 min-w-[220px]">
-              <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500"></i>
+              <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#9cb2ba]"></i>
               <input type="text" id="orderSearchInput" oninput="renderOrdersTable()"
                 placeholder="Search order ID, customer name, phone, or spec..."
-                class="w-full bg-black border border-slate-800 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#2563eb]">
+                class="w-full bg-[#011016] border border-white/15 rounded-xl pl-9 pr-3 py-2 text-xs text-[#F2F5F6] placeholder-[#68828c] focus:outline-none focus:border-[#0CD56F]">
             </div>
 
             <!-- Stage Filter Pills -->
             <div class="flex items-center gap-1.5 overflow-x-auto text-xs pb-1 sm:pb-0">
               <button onclick="setOrderFilter('ALL', this)"
-                class="order-filter-btn px-3 py-1.5 rounded-lg font-black bg-[#2563eb] text-white whitespace-nowrap">All</button>
+                class="order-filter-btn px-3 py-1.5 rounded-lg font-black btn-chrome-primary text-[#011016] whitespace-nowrap">All</button>
               <button onclick="setOrderFilter('Pending Artwork', this)"
-                class="order-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-800/80 text-slate-300 hover:text-white whitespace-nowrap">Pending
+                class="order-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-[#011016] border border-white/10 text-[#9cb2ba] hover:text-[#F2F5F6] whitespace-nowrap">Pending
                 Artwork</button>
               <button onclick="setOrderFilter('In Print Queue', this)"
-                class="order-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-800/80 text-slate-300 hover:text-white whitespace-nowrap">In
+                class="order-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-[#011016] border border-white/10 text-[#9cb2ba] hover:text-[#F2F5F6] whitespace-nowrap">In
                 Print Queue</button>
               <button onclick="setOrderFilter('Printing (CMYK+W)', this)"
-                class="order-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-800/80 text-slate-300 hover:text-white whitespace-nowrap">Printing</button>
+                class="order-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-[#011016] border border-white/10 text-[#9cb2ba] hover:text-[#F2F5F6] whitespace-nowrap">Printing</button>
               <button onclick="setOrderFilter('Curing & Cut', this)"
-                class="order-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-800/80 text-slate-300 hover:text-white whitespace-nowrap">Curing/Cut</button>
+                class="order-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-[#011016] border border-white/10 text-[#9cb2ba] hover:text-[#F2F5F6] whitespace-nowrap">Curing/Cut</button>
               <button onclick="setOrderFilter('Ready / Dispatched', this)"
-                class="order-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-800/80 text-slate-300 hover:text-white whitespace-nowrap">Dispatched</button>
+                class="order-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-[#011016] border border-white/10 text-[#9cb2ba] hover:text-[#F2F5F6] whitespace-nowrap">Dispatched</button>
             </div>
 
             <!-- Export & Create Buttons -->
             <div class="flex items-center gap-2">
               <button onclick="exportOrdersCSV()"
-                class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs font-semibold text-slate-200 border border-slate-800 flex items-center gap-1.5 transition">
-                <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-emerald-400"></i>
+                class="px-3 py-2 rounded-xl bg-[#011016] hover:bg-[#0A222B] text-xs font-semibold text-[#F2F5F6] border border-white/15 flex items-center gap-1.5 transition">
+                <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-[#0CD56F]"></i>
                 <span>Export CSV</span>
               </button>
               <button onclick="openNewOrderModal()"
-                class="px-3.5 py-2 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-xs font-black text-black shadow-md shadow-[#2563eb]/20 flex items-center gap-1.5 transition">
+                class="px-3.5 py-2 rounded-xl btn-chrome-primary text-xs font-black text-[#011016] flex items-center gap-1.5 transition">
                 <i data-lucide="plus" class="w-3.5 h-3.5"></i>
                 <span>New Job</span>
               </button>
@@ -539,11 +547,11 @@
           </div>
 
           <!-- Full Orders Table -->
-          <div class="p-5 rounded-2xl bg-dark-850 border border-slate-800 overflow-hidden">
+          <div class="chrome-card p-5 rounded-2xl overflow-hidden">
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs">
                 <thead
-                  class="text-[11px] uppercase tracking-wider text-slate-400 border-b border-slate-800 bg-black/40">
+                  class="text-[11px] uppercase tracking-wider text-[#9cb2ba] border-b border-white/10 bg-[#011016]/50">
                   <tr>
                     <th class="py-3 px-3">Order ID & Date</th>
                     <th class="py-3 px-3">Customer & Contact</th>
@@ -554,7 +562,7 @@
                     <th class="py-3 px-3 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody id="fullOrdersTableBody" class="divide-y divide-slate-800/70">
+                <tbody id="fullOrdersTableBody" class="divide-y divide-white/10">
                   <!-- Dynamic -->
                 </tbody>
               </table>
@@ -568,38 +576,38 @@
         <section id="tab-products" class="space-y-6 hidden">
           <!-- Catalog Toolbar -->
           <div
-            class="p-4 rounded-2xl bg-dark-850 border border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            class="chrome-card p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3">
             <div class="relative flex-1 min-w-[220px]">
-              <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500"></i>
+              <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#9cb2ba]"></i>
               <input type="text" id="productSearchInput" oninput="renderProductsGrid()"
                 placeholder="Filter products by name or dimensions..."
-                class="w-full bg-black border border-slate-800 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#2563eb]">
+                class="w-full bg-[#011016] border border-white/15 rounded-xl pl-9 pr-3 py-2 text-xs text-[#F2F5F6] placeholder-[#68828c] focus:outline-none focus:border-[#0CD56F]">
             </div>
 
             <!-- Categories -->
             <div class="flex items-center gap-1.5 overflow-x-auto text-xs pb-1 sm:pb-0">
               <button onclick="setProductFilter('ALL', this)"
-                class="prod-filter-btn px-3 py-1.5 rounded-lg font-black bg-[#2563eb] text-white whitespace-nowrap">All
+                class="prod-filter-btn px-3 py-1.5 rounded-lg font-black btn-chrome-primary text-[#011016] whitespace-nowrap">All
                 Items</button>
               <button onclick="setProductFilter('DTF Stickers', this)"
-                class="prod-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-800/80 text-slate-300 hover:text-white whitespace-nowrap">DTF
+                class="prod-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-[#011016] border border-white/10 text-[#9cb2ba] hover:text-[#F2F5F6] whitespace-nowrap">DTF
                 Stickers</button>
               <button onclick="setProductFilter('Custom Gang Sheets', this)"
-                class="prod-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-800/80 text-slate-300 hover:text-white whitespace-nowrap">Custom
+                class="prod-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-[#011016] border border-white/10 text-[#9cb2ba] hover:text-[#F2F5F6] whitespace-nowrap">Custom
                 Gang Sheets</button>
               <button onclick="setProductFilter('Apparel', this)"
-                class="prod-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-800/80 text-slate-300 hover:text-white whitespace-nowrap">Apparel
+                class="prod-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-[#011016] border border-white/10 text-[#9cb2ba] hover:text-[#F2F5F6] whitespace-nowrap">Apparel
                 & Custom Tees</button>
               <button onclick="setProductFilter('UV DTF Stickers', this)"
-                class="prod-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-800/80 text-slate-300 hover:text-white whitespace-nowrap">UV
+                class="prod-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-[#011016] border border-white/10 text-[#9cb2ba] hover:text-[#F2F5F6] whitespace-nowrap">UV
                 DTF Decals</button>
               <button onclick="setProductFilter('Typography', this)"
-                class="prod-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-800/80 text-slate-300 hover:text-white whitespace-nowrap">Typography</button>
+                class="prod-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-[#011016] border border-white/10 text-[#9cb2ba] hover:text-[#F2F5F6] whitespace-nowrap">Typography</button>
             </div>
 
             <a href="admin.html"
-              class="px-3.5 py-2 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-xs font-black text-black shadow-md shadow-[#2563eb]/20 flex items-center gap-1.5 transition">
-              <i data-lucide="upload-cloud" class="w-3.5 h-3.5 text-black"></i>
+              class="px-3.5 py-2 rounded-xl btn-chrome-primary text-xs font-black text-[#011016] flex items-center gap-1.5 transition">
+              <i data-lucide="upload-cloud" class="w-3.5 h-3.5 text-[#011016]"></i>
               <span>Admin Upload</span>
             </a>
           </div>
@@ -616,20 +624,20 @@
         <section id="tab-pricing" class="space-y-6 hidden">
           <!-- Top Description Card -->
           <div
-            class="p-5 rounded-2xl bg-gradient-to-r from-[#2563eb]/15 via-[#2563eb]/5 to-transparent border border-[#2563eb]/30 flex flex-wrap items-center justify-between gap-4">
+            class="chrome-card p-5 rounded-2xl border-[#0CD56F]/30 flex flex-wrap items-center justify-between gap-4">
             <div class="space-y-1">
-              <div class="inline-flex items-center gap-2 text-xs font-bold text-[#2563eb]">
+              <div class="inline-flex items-center gap-2 text-xs font-bold text-[#0CD56F]">
                 <i data-lucide="zap" class="w-4 h-4"></i>
                 <span>22" MASTER FILM ROLL CONFIGURATOR</span>
               </div>
-              <h3 class="text-base font-black text-white">Commercial Roll Rates & Auto-Nesting Margin Engine</h3>
-              <p class="text-xs text-slate-400 max-w-2xl">
+              <h3 class="chrome-heading text-base font-black">Commercial Roll Rates & <span class="accent-emerald">Auto-Nesting</span> Margin Engine</h3>
+              <p class="text-xs text-[#9cb2ba] max-w-2xl">
                 Configure wholesale Gang Sheet dimensions, capacity estimation guidelines, customer pricing, and
                 real-time production consumable cost calculation.
               </p>
             </div>
             <button onclick="openGangSizeModal()"
-              class="px-4 py-2 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-xs font-black text-black shadow-lg shadow-[#2563eb]/20 flex items-center gap-1.5 transition">
+              class="px-4 py-2 rounded-xl btn-chrome-primary text-xs font-black text-[#011016] flex items-center gap-1.5 transition">
               <i data-lucide="plus" class="w-4 h-4"></i>
               <span>Add Custom Roll Size</span>
             </button>
@@ -637,15 +645,15 @@
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <!-- Gang Sheet Tiers Table (2 cols) -->
-            <div class="lg:col-span-2 p-5 rounded-2xl bg-dark-850 border border-slate-800 space-y-4">
-              <h4 class="text-sm font-bold text-white flex items-center gap-2">
-                <i data-lucide="sliders" class="w-4 h-4 text-[#2563eb]"></i>
+            <div class="lg:col-span-2 chrome-card p-5 rounded-2xl space-y-4">
+              <h4 class="text-sm font-bold text-[#F2F5F6] flex items-center gap-2">
+                <i data-lucide="sliders" class="w-4 h-4 text-[#0CD56F]"></i>
                 Active Gang Sheet Tiers & Specifications
               </h4>
               <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs">
                   <thead
-                    class="text-[11px] uppercase tracking-wider text-slate-400 border-b border-slate-800 bg-black/40">
+                    class="text-[11px] uppercase tracking-wider text-[#9cb2ba] border-b border-white/10 bg-[#011016]/50">
                     <tr>
                       <th class="py-2.5 px-3">Tier Name</th>
                       <th class="py-2.5 px-3">Dimensions</th>
@@ -655,7 +663,7 @@
                       <th class="py-2.5 px-3 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody id="gangSheetTiersBody" class="divide-y divide-slate-800/60 font-medium">
+                  <tbody id="gangSheetTiersBody" class="divide-y divide-white/10 font-medium">
                     <!-- Dynamic -->
                   </tbody>
                 </table>
@@ -663,51 +671,51 @@
             </div>
 
             <!-- Real-time Gang Sheet Profit Calculator (1 col) -->
-            <div class="p-5 rounded-2xl bg-dark-850 border border-slate-800 space-y-4 flex flex-col justify-between">
+            <div class="chrome-card p-5 rounded-2xl space-y-4 flex flex-col justify-between">
               <div class="space-y-4">
-                <h4 class="text-sm font-bold text-white flex items-center gap-2">
-                  <i data-lucide="calculator" class="w-4 h-4 text-[#2563eb]"></i>
+                <h4 class="text-sm font-bold text-[#F2F5F6] flex items-center gap-2">
+                  <i data-lucide="calculator" class="w-4 h-4 text-[#FDBE9A]"></i>
                   Live Order Margin Simulator
                 </h4>
 
                 <div class="space-y-3 text-xs">
                   <div>
-                    <label class="block text-slate-400 font-semibold mb-1">Select Sheet Size:</label>
+                    <label class="block text-[#9cb2ba] font-semibold mb-1">Select Sheet Size:</label>
                     <select id="calcSheetSizeSelect" onchange="runProfitCalculator()"
-                      class="w-full bg-black border border-slate-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#2563eb]">
+                      class="w-full bg-[#011016] border border-white/15 rounded-xl px-3 py-2 text-[#F2F5F6] focus:outline-none focus:border-[#0CD56F]">
                       <!-- Populated dynamically -->
                     </select>
                   </div>
 
                   <div>
-                    <label class="block text-slate-400 font-semibold mb-1">Quantity (Sheets):</label>
+                    <label class="block text-[#9cb2ba] font-semibold mb-1">Quantity (Sheets):</label>
                     <input type="number" id="calcQuantityInput" min="1" value="5" oninput="runProfitCalculator()"
-                      class="w-full bg-black border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-[#2563eb]">
+                      class="w-full bg-[#011016] border border-white/15 rounded-xl px-3 py-2 text-[#F2F5F6] font-mono focus:outline-none focus:border-[#0CD56F]">
                   </div>
 
                   <div id="calcDiscountBadge"
-                    class="p-2 rounded-xl bg-[#2563eb]/15 border border-[#2563eb]/30 text-[#2563eb] text-[11px] font-bold text-center">
+                    class="p-2 rounded-xl bg-[#FDBE9A]/15 border border-[#FDBE9A]/30 text-[#FDBE9A] text-[11px] font-bold text-center">
                     Wholesale Volume Tier: 15% Discount
                   </div>
 
-                  <div class="p-3 rounded-xl bg-black border border-slate-800 space-y-2 pt-3">
-                    <div class="flex items-center justify-between text-slate-400">
+                  <div class="p-3 rounded-xl bg-[#011016] border border-white/10 space-y-2 pt-3">
+                    <div class="flex items-center justify-between text-[#9cb2ba]">
                       <span>Customer Price:</span>
-                      <strong id="calcCustomerTotal" class="text-white font-mono text-sm">₹0</strong>
+                      <strong id="calcCustomerTotal" class="text-[#F2F5F6] font-mono text-sm">₹0</strong>
                     </div>
-                    <div class="flex items-center justify-between text-slate-400">
+                    <div class="flex items-center justify-between text-[#9cb2ba]">
                       <span>Est. Consumables Cost:</span>
                       <span id="calcProductionCost" class="text-rose-400 font-mono">₹0</span>
                     </div>
-                    <div class="border-t border-slate-800 pt-2 flex items-center justify-between font-bold">
-                      <span class="text-[#2563eb]">Net Estimated Profit:</span>
-                      <strong id="calcNetProfit" class="text-[#2563eb] font-mono text-base">₹0 (0%)</strong>
+                    <div class="border-t border-white/10 pt-2 flex items-center justify-between font-bold">
+                      <span class="text-[#0CD56F]">Net Estimated Profit:</span>
+                      <strong id="calcNetProfit" class="text-[#0CD56F] font-mono text-base">₹0 (0%)</strong>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div class="text-[11px] text-slate-500 italic">
+              <div class="text-[11px] text-[#68828c] italic">
                 * Cost calculation based on ₹195/linear ft (PET film + CMYK + Dual White + TPU powder).
               </div>
             </div>
@@ -720,117 +728,117 @@
         <section id="tab-website" class="space-y-6 hidden">
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <!-- Left: Storefront Details & Social Links (2 cols) -->
-            <div class="lg:col-span-2 p-5 rounded-2xl bg-dark-850 border border-slate-800 space-y-5">
+            <div class="lg:col-span-2 chrome-card p-5 rounded-2xl space-y-5">
               <div class="flex items-center justify-between">
-                <h4 class="text-sm font-bold text-white flex items-center gap-2">
-                  <i data-lucide="settings" class="w-4 h-4 text-indigo-400"></i>
+                <h4 class="text-sm font-bold text-[#F2F5F6] flex items-center gap-2">
+                  <i data-lucide="settings" class="w-4 h-4 text-[#0CD56F]"></i>
                   Storefront Identity & Contact Information
                 </h4>
                 <button onclick="saveWebsiteCMS()"
-                  class="px-3.5 py-1.5 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-black font-black text-xs shadow-md shadow-[#2563eb]/20 transition">
+                  class="px-3.5 py-1.5 rounded-lg btn-chrome-primary text-[#011016] font-black text-xs transition">
                   Save Changes
                 </button>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div>
-                  <label class="block text-slate-400 font-semibold mb-1">Brand Name:</label>
+                  <label class="block text-[#9cb2ba] font-semibold mb-1">Brand Name:</label>
                   <input type="text" id="cmsBrandName"
-                    class="w-full bg-black border border-slate-800 rounded-xl px-3 py-2 text-white font-medium focus:outline-none focus:border-[#2563eb]">
+                    class="w-full bg-[#011016] border border-white/15 rounded-xl px-3 py-2 text-[#F2F5F6] font-medium focus:outline-none focus:border-[#0CD56F]">
                 </div>
                 <div>
-                  <label class="block text-slate-400 font-semibold mb-1">WhatsApp & Call Support:</label>
+                  <label class="block text-[#9cb2ba] font-semibold mb-1">WhatsApp & Call Support:</label>
                   <input type="text" id="cmsSupportPhone"
-                    class="w-full bg-black border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-[#2563eb]">
+                    class="w-full bg-[#011016] border border-white/15 rounded-xl px-3 py-2 text-[#F2F5F6] font-mono focus:outline-none focus:border-[#0CD56F]">
                 </div>
               </div>
 
               <!-- Announcement Banner -->
-              <div class="p-4 rounded-xl bg-black border border-slate-800 space-y-3 text-xs">
+              <div class="p-4 rounded-xl bg-[#011016] border border-white/10 space-y-3 text-xs">
                 <div class="flex items-center justify-between">
-                  <label class="font-bold text-slate-300">Top Announcement Marquee Banner</label>
+                  <label class="font-bold text-[#F2F5F6]">Top Announcement Marquee Banner</label>
                   <label class="relative inline-flex items-center cursor-pointer">
                     <input type="checkbox" id="cmsBannerActive" class="sr-only peer" checked>
                     <div
-                      class="w-9 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#2563eb]">
+                      class="w-9 h-5 bg-[#0A222B] border border-white/15 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-[#011016] after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-[#F2F5F6] after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#0CD56F]">
                     </div>
                   </label>
                 </div>
                 <textarea id="cmsAnnouncementText" rows="2"
-                  class="w-full bg-dark-900 border border-slate-800 rounded-xl p-2.5 text-white focus:outline-none focus:border-[#2563eb]"></textarea>
+                  class="w-full bg-[#071A21] border border-white/15 rounded-xl p-2.5 text-[#F2F5F6] focus:outline-none focus:border-[#0CD56F]"></textarea>
               </div>
 
               <!-- Hero Content -->
               <div class="space-y-3 text-xs">
-                <h5 class="font-bold text-slate-300">Hero Section Content</h5>
+                <h5 class="font-bold text-[#F2F5F6]">Hero Section Content</h5>
                 <div>
-                  <label class="block text-slate-400 font-semibold mb-1">Main Headline:</label>
+                  <label class="block text-[#9cb2ba] font-semibold mb-1">Main Headline:</label>
                   <input type="text" id="cmsHeroHeadline"
-                    class="w-full bg-black border border-slate-800 rounded-xl px-3 py-2 text-white font-bold focus:outline-none focus:border-[#2563eb]">
+                    class="w-full bg-[#011016] border border-white/15 rounded-xl px-3 py-2 text-[#F2F5F6] font-bold focus:outline-none focus:border-[#0CD56F]">
                 </div>
                 <div>
-                  <label class="block text-slate-400 font-semibold mb-1">Subtitle / Value Proposition:</label>
+                  <label class="block text-[#9cb2ba] font-semibold mb-1">Subtitle / Value Proposition:</label>
                   <textarea id="cmsHeroSubtitle" rows="2"
-                    class="w-full bg-black border border-slate-800 rounded-xl p-2.5 text-white focus:outline-none focus:border-[#2563eb]"></textarea>
+                    class="w-full bg-[#011016] border border-white/15 rounded-xl p-2.5 text-[#F2F5F6] focus:outline-none focus:border-[#0CD56F]"></textarea>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label class="block text-slate-400 font-semibold mb-1">Hero CTA Button Text:</label>
+                    <label class="block text-[#9cb2ba] font-semibold mb-1">Hero CTA Button Text:</label>
                     <input type="text" id="cmsHeroCta"
-                      class="w-full bg-black border border-slate-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#2563eb]">
+                      class="w-full bg-[#011016] border border-white/15 rounded-xl px-3 py-2 text-[#F2F5F6] focus:outline-none focus:border-[#0CD56F]">
                   </div>
                   <div>
-                    <label class="block text-slate-400 font-semibold mb-1">Free Shipping Minimum (₹):</label>
+                    <label class="block text-[#9cb2ba] font-semibold mb-1">Free Shipping Minimum (₹):</label>
                     <input type="number" id="cmsFreeShipInput"
-                      class="w-full bg-black border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-[#2563eb]">
+                      class="w-full bg-[#011016] border border-white/15 rounded-xl px-3 py-2 text-[#F2F5F6] font-mono focus:outline-none focus:border-[#0CD56F]">
                   </div>
                 </div>
               </div>
 
               <!-- Heat Press Instructions -->
-              <div class="p-4 rounded-xl bg-black border border-slate-800 space-y-3 text-xs">
-                <h5 class="font-bold text-slate-300">Customer Heat Pressing Parameters (Printed on Packaging)</h5>
+              <div class="p-4 rounded-xl bg-[#011016] border border-white/10 space-y-3 text-xs">
+                <h5 class="font-bold text-[#F2F5F6]">Customer Heat Pressing Parameters (Printed on Packaging)</h5>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <label class="block text-slate-400 mb-1">Temperature:</label>
+                    <label class="block text-[#9cb2ba] mb-1">Temperature:</label>
                     <input type="text" id="cmsPressTemp"
-                      class="w-full bg-dark-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-white font-mono">
+                      class="w-full bg-[#071A21] border border-white/15 rounded-lg px-2.5 py-1.5 text-[#F2F5F6] font-mono">
                   </div>
                   <div>
-                    <label class="block text-slate-400 mb-1">Dwell Time:</label>
+                    <label class="block text-[#9cb2ba] mb-1">Dwell Time:</label>
                     <input type="text" id="cmsPressTime"
-                      class="w-full bg-dark-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-white font-mono">
+                      class="w-full bg-[#071A21] border border-white/15 rounded-lg px-2.5 py-1.5 text-[#F2F5F6] font-mono">
                   </div>
                   <div>
-                    <label class="block text-slate-400 mb-1">Peel Style:</label>
+                    <label class="block text-[#9cb2ba] mb-1">Peel Style:</label>
                     <input type="text" id="cmsPeelType"
-                      class="w-full bg-dark-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-white font-mono">
+                      class="w-full bg-[#071A21] border border-white/15 rounded-lg px-2.5 py-1.5 text-[#F2F5F6] font-mono">
                   </div>
                 </div>
               </div>
             </div>
 
             <!-- Right: Discount Coupons Manager (1 col) -->
-            <div class="p-5 rounded-2xl bg-dark-850 border border-slate-800 space-y-4 flex flex-col justify-between">
+            <div class="chrome-card p-5 rounded-2xl space-y-4 flex flex-col justify-between">
               <div class="space-y-4">
                 <div class="flex items-center justify-between">
-                  <h4 class="text-sm font-bold text-white flex items-center gap-2">
-                    <i data-lucide="tag" class="w-4 h-4 text-[#2563eb]"></i>
+                  <h4 class="text-sm font-bold text-[#F2F5F6] flex items-center gap-2">
+                    <i data-lucide="tag" class="w-4 h-4 text-[#FDBE9A]"></i>
                     Discount Coupon Codes
                   </h4>
-                  <span class="text-[11px] text-slate-400">Live Checkout</span>
+                  <span class="text-[11px] text-[#9cb2ba]">Live Checkout</span>
                 </div>
 
                 <!-- Add Coupon Input -->
-                <div class="p-3 rounded-xl bg-black border border-slate-800 space-y-2 text-xs">
+                <div class="p-3 rounded-xl bg-[#011016] border border-white/10 space-y-2 text-xs">
                   <div class="grid grid-cols-2 gap-2">
                     <input type="text" id="newCouponCode" placeholder="CODE (e.g. DTF25)"
-                      class="bg-dark-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-white uppercase font-mono font-bold">
+                      class="bg-[#071A21] border border-white/15 rounded-lg px-2.5 py-1.5 text-[#F2F5F6] uppercase font-mono font-bold focus:outline-none focus:border-[#0CD56F]">
                     <input type="number" id="newCouponPct" placeholder="% Off (e.g. 25)"
-                      class="bg-dark-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-white font-mono">
+                      class="bg-[#071A21] border border-white/15 rounded-lg px-2.5 py-1.5 text-[#F2F5F6] font-mono focus:outline-none focus:border-[#0CD56F]">
                   </div>
                   <button onclick="addDiscountCoupon()"
-                    class="w-full py-1.5 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-black font-black text-xs transition">
+                    class="w-full py-1.5 rounded-lg btn-chrome-primary text-[#011016] font-black text-xs transition">
                     + Add Coupon Code
                   </button>
                 </div>
@@ -841,10 +849,10 @@
                 </div>
               </div>
 
-              <div class="border-t border-slate-800 pt-3">
+              <div class="border-t border-white/10 pt-3">
                 <button onclick="openStorefrontPreviewModal()"
-                  class="w-full py-2 px-3 rounded-xl bg-[#2563eb]/15 hover:bg-[#2563eb]/25 text-[#2563eb] hover:text-white border border-[#2563eb]/40 text-xs font-bold transition flex items-center justify-center gap-2">
-                  <i data-lucide="eye" class="w-4 h-4 text-[#2563eb]"></i>
+                  class="w-full py-2 px-3 rounded-xl btn-chrome-secondary text-[#011016] text-xs font-black transition flex items-center justify-center gap-2">
+                  <i data-lucide="eye" class="w-4 h-4 text-[#011016]"></i>
                   <span>Preview Live Store Appearance</span>
                 </button>
               </div>
@@ -857,17 +865,17 @@
         <!-- ======================================================== -->
         <section id="tab-inventory" class="space-y-6 hidden">
           <div
-            class="p-4 rounded-2xl bg-dark-850 border border-slate-800 flex flex-wrap items-center justify-between gap-4">
+            class="chrome-card p-4 rounded-2xl flex flex-wrap items-center justify-between gap-4">
             <div class="space-y-0.5">
-              <h4 class="text-sm font-bold text-white flex items-center gap-2">
-                <i data-lucide="package" class="w-4 h-4 text-emerald-400"></i>
+              <h4 class="text-sm font-bold text-[#F2F5F6] flex items-center gap-2">
+                <i data-lucide="package" class="w-4 h-4 text-[#0CD56F]"></i>
                 DTF Printing Consumables & Stock Levels
               </h4>
-              <p class="text-xs text-slate-400">Track PET film, pigment ink, and TPU powder reserves to prevent printing
+              <p class="text-xs text-[#9cb2ba]">Track PET film, pigment ink, and TPU powder reserves to prevent printing
                 bottlenecks</p>
             </div>
             <button onclick="restockAllLowItems()"
-              class="px-3.5 py-1.5 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-black font-black text-xs shadow-md shadow-[#2563eb]/20 flex items-center gap-1.5 transition">
+              class="px-3.5 py-1.5 rounded-lg btn-chrome-primary text-[#011016] font-black text-xs flex items-center gap-1.5 transition">
               <i data-lucide="check-check" class="w-3.5 h-3.5"></i>
               <span>Restock All Low Supplies</span>
             </button>
@@ -883,24 +891,24 @@
         <!-- ======================================================== -->
         <section id="tab-supabase" class="space-y-6 hidden">
           <!-- Connection Config -->
-          <div class="p-5 rounded-2xl bg-dark-850 border border-slate-800 space-y-4">
+          <div class="chrome-card p-5 rounded-2xl space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div class="space-y-0.5">
                 <div class="flex items-center gap-2">
-                  <span id="supabaseStatusDot" class="w-2 h-2 rounded-full bg-slate-500"></span>
-                  <h4 id="supabaseStatusText" class="text-sm font-bold text-white">Supabase: Not Connected</h4>
+                  <span id="supabaseStatusDot" class="w-2 h-2 rounded-full bg-[#9cb2ba]"></span>
+                  <h4 id="supabaseStatusText" class="text-sm font-bold text-[#F2F5F6]">Supabase: Not Connected</h4>
                 </div>
-                <p class="text-xs text-slate-400">Link your PostgreSQL database & Supabase Storage for multi-device sync
+                <p class="text-xs text-[#9cb2ba]">Link your PostgreSQL database & Supabase Storage for multi-device sync
                 and live order capture</p>
               </div>
 
               <div class="flex items-center gap-2">
                 <button onclick="connectSupabaseClient()"
-                  class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition">
+                  class="px-3 py-1.5 rounded-lg btn-chrome-secondary text-[#011016] font-black text-xs transition">
                   Connect Client
                 </button>
                 <button onclick="syncAllStateToSupabase()"
-                  class="px-3 py-1.5 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-black font-black text-xs transition">
+                  class="px-3 py-1.5 rounded-lg btn-chrome-primary text-[#011016] font-black text-xs transition">
                   Push Full Sync
                 </button>
               </div>
@@ -908,48 +916,48 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
               <div>
-                <label class="block text-slate-400 font-semibold mb-1">Supabase Project URL:</label>
+                <label class="block text-[#9cb2ba] font-semibold mb-1">Supabase Project URL:</label>
                 <input type="text" id="sbUrlInput" value="https://bxdmhbfpprnrcexwxrzh.supabase.co" placeholder="https://xyzcompany.supabase.co"
-                  class="w-full bg-black border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-[#2563eb]">
+                  class="w-full bg-[#011016] border border-white/15 rounded-xl px-3 py-2 text-[#F2F5F6] font-mono focus:outline-none focus:border-[#0CD56F]">
               </div>
               <div>
-                <label class="block text-slate-400 font-semibold mb-1">Supabase Anon Public API Key:</label>
+                <label class="block text-[#9cb2ba] font-semibold mb-1">Supabase Anon Public API Key:</label>
                 <input type="password" id="sbKeyInput" value="sb_publishable_tGKzE6gt-zcaRpkMD2jhmQ_KmhvkHAL" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
-                  class="w-full bg-black border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-[#2563eb]">
+                  class="w-full bg-[#011016] border border-white/15 rounded-xl px-3 py-2 text-[#F2F5F6] font-mono focus:outline-none focus:border-[#0CD56F]">
               </div>
             </div>
 
             <!-- Sync Log Terminal -->
             <div class="space-y-1.5">
-              <label class="block text-[11px] font-mono text-slate-400 uppercase tracking-wider">Sync Log & Network
+              <label class="block text-[11px] font-mono text-[#9cb2ba] uppercase tracking-wider">Sync Log & Network
                 Events:</label>
               <div id="supabaseSyncLog"
-                class="p-3 rounded-xl bg-black border border-slate-800 h-28 overflow-y-auto font-mono text-[11px] text-[#2563eb] space-y-1">
+                class="p-3 rounded-xl bg-[#011016] border border-white/10 h-28 overflow-y-auto font-mono text-[11px] text-[#0CD56F] space-y-1">
                 <div>[SYSTEM] Ready to connect to Supabase Cloud PostgreSQL database.</div>
               </div>
             </div>
           </div>
 
           <!-- SQL Migration & Integration Code -->
-          <div class="p-5 rounded-2xl bg-dark-850 border border-slate-800 space-y-3">
+          <div class="chrome-card p-5 rounded-2xl space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div class="flex items-center gap-2">
                 <button id="codeTabSql" onclick="switchCodeTab('sql')"
-                  class="px-3 py-1 rounded-md font-black bg-[#2563eb] text-white text-xs">1-Click SQL
+                  class="px-3 py-1 rounded-md font-black btn-chrome-primary text-[#011016] text-xs">1-Click SQL
                   Schema</button>
                 <button id="codeTabJs" onclick="switchCodeTab('js')"
-                  class="px-3 py-1 rounded-md font-semibold text-slate-400 hover:text-white text-xs">Frontend Storefront
+                  class="px-3 py-1 rounded-md font-semibold text-[#9cb2ba] hover:text-[#F2F5F6] text-xs">Frontend Storefront
                   JS</button>
               </div>
               <button onclick="copyActiveCodeSnippet()"
-                class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs border border-slate-800 flex items-center gap-1.5 transition">
-                <i data-lucide="copy" class="w-3.5 h-3.5 text-[#2563eb]"></i>
+                class="px-3 py-1.5 rounded-lg bg-[#011016] hover:bg-[#0A222B] text-[#F2F5F6] font-bold text-xs border border-white/15 flex items-center gap-1.5 transition">
+                <i data-lucide="copy" class="w-3.5 h-3.5 text-[#0CD56F]"></i>
                 <span id="copyBtnLabel">Copy Code</span>
               </button>
             </div>
 
             <pre
-              class="p-4 rounded-xl bg-black border border-slate-800 overflow-x-auto text-xs font-mono text-slate-300 max-h-96 leading-relaxed"><code id="supabaseCodeDisplay"></code></pre>
+              class="p-4 rounded-xl bg-[#011016] border border-white/10 overflow-x-auto text-xs font-mono text-[#b8c7cc] max-h-96 leading-relaxed"><code id="supabaseCodeDisplay"></code></pre>
           </div>
         </section>
 
@@ -961,24 +969,24 @@
   <!-- MODAL 1: ARTWORK PREFLIGHT INSPECTION                    -->
   <!-- ======================================================== -->
   <div id="artworkModal"
-    class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    class="fixed inset-0 bg-[#011016]/85 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
     <div
-      class="bg-dark-900 border border-[#2563eb]/30 rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+      class="chrome-card rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
       <!-- Modal Header -->
-      <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+      <div class="p-4 border-b border-white/10 flex items-center justify-between">
         <div>
-          <h4 id="artModalTitle" class="text-sm font-bold text-white">Artwork Preflight & Transparency Check</h4>
-          <p id="artModalSub" class="text-xs text-slate-400">Order: DTF-1048 • 300 DPI Transparent PNG</p>
+          <h4 id="artModalTitle" class="text-sm font-bold text-[#F2F5F6]">Artwork Preflight & Transparency Check</h4>
+          <p id="artModalSub" class="text-xs text-[#9cb2ba]">Order: DTF-1048 • 300 DPI Transparent PNG</p>
         </div>
-        <button onclick="closeArtworkModal()" class="text-slate-400 hover:text-white p-1 rounded-lg">
+        <button onclick="closeArtworkModal()" class="text-[#9cb2ba] hover:text-[#F2F5F6] p-1 rounded-lg">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
       <!-- Preview Canvas Viewport -->
-      <div class="p-4 flex-1 flex flex-col items-center justify-center min-h-[320px] bg-black overflow-hidden">
+      <div class="p-4 flex-1 flex flex-col items-center justify-center min-h-[320px] bg-[#011016] overflow-hidden">
         <div id="artModalPreviewContainer"
-          class="checkerboard-light w-full h-72 rounded-xl border border-slate-800 flex items-center justify-center p-4 relative transition-colors duration-200">
+          class="checkerboard-light w-full h-72 rounded-xl border border-white/15 flex items-center justify-center p-4 relative transition-colors duration-200">
           <img id="artModalImg" src="" alt="DTF Artwork Preview"
             class="max-h-full max-w-full object-contain filter drop-shadow-md transition-transform duration-200">
         </div>
@@ -986,17 +994,17 @@
         <!-- Preflight Controls -->
         <div class="flex items-center gap-2 mt-3 text-xs">
           <button onclick="toggleArtworkBg()"
-            class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 font-semibold border border-slate-800 flex items-center gap-1.5 transition">
-            <i data-lucide="contrast" class="w-3.5 h-3.5"></i>
+            class="px-3 py-1.5 rounded-lg bg-[#071A21] hover:bg-[#0A222B] text-[#F2F5F6] font-semibold border border-white/15 flex items-center gap-1.5 transition">
+            <i data-lucide="contrast" class="w-3.5 h-3.5 text-[#FDBE9A]"></i>
             <span>Toggle Dark/Light Grid</span>
           </button>
           <button onclick="zoomArtworkPreview()"
-            class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 font-semibold border border-slate-800 flex items-center gap-1.5 transition">
-            <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+            class="px-3 py-1.5 rounded-lg bg-[#071A21] hover:bg-[#0A222B] text-[#F2F5F6] font-semibold border border-white/15 flex items-center gap-1.5 transition">
+            <i data-lucide="zoom-in" class="w-3.5 h-3.5 text-[#0CD56F]"></i>
             <span>Zoom In/Out</span>
           </button>
           <button onclick="downloadArtworkMockup()"
-            class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-[#2563eb] font-semibold border border-slate-800 flex items-center gap-1.5 transition">
+            class="px-3 py-1.5 rounded-lg bg-[#071A21] hover:bg-[#0A222B] text-[#0CD56F] font-semibold border border-white/15 flex items-center gap-1.5 transition">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
             <span>Download High-Res PNG</span>
           </button>
@@ -1004,18 +1012,18 @@
       </div>
 
       <!-- Action Footer -->
-      <div class="p-4 border-t border-slate-800 bg-black/60 flex items-center justify-between">
+      <div class="p-4 border-t border-white/10 bg-[#011016]/70 flex items-center justify-between">
         <button onclick="flagArtworkRevision()"
           class="px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 text-xs font-bold transition">
           Flag for Re-upload (Low DPI)
         </button>
         <div class="flex items-center gap-2">
           <button onclick="closeArtworkModal()"
-            class="px-3.5 py-2 rounded-xl bg-slate-900 text-slate-300 text-xs font-semibold hover:bg-slate-800 border border-slate-800 transition">
+            class="px-3.5 py-2 rounded-xl bg-[#071A21] text-[#F2F5F6] text-xs font-semibold hover:bg-[#0A222B] border border-white/15 transition">
             Close
           </button>
           <button onclick="approveArtworkForPrint()"
-            class="px-4 py-2 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-black font-black text-xs shadow-lg shadow-[#2563eb]/20 transition">
+            class="px-4 py-2 rounded-xl btn-chrome-primary text-[#011016] font-black text-xs transition">
             ✓ Approve & Send to RIP Queue
           </button>
         </div>
@@ -1027,12 +1035,12 @@
   <!-- MODAL 2: PRODUCT CREATE / EDIT                           -->
   <!-- ======================================================== -->
   <div id="productModal"
-    class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    class="fixed inset-0 bg-[#011016]/85 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
     <div
-      class="bg-dark-900 border border-[#2563eb]/30 rounded-2xl w-full max-w-md overflow-hidden shadow-2xl p-5 space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <h4 id="prodModalTitle" class="text-sm font-bold text-white">Add New DTF Product</h4>
-        <button onclick="closeProductModal()" class="text-slate-400 hover:text-white">
+      class="chrome-card rounded-2xl w-full max-w-md overflow-hidden shadow-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h4 id="prodModalTitle" class="text-sm font-bold text-[#F2F5F6]">Add New DTF Product</h4>
+        <button onclick="closeProductModal()" class="text-[#9cb2ba] hover:text-[#F2F5F6]">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -1041,15 +1049,15 @@
 
       <div class="space-y-3 text-xs">
         <div>
-          <label class="block text-slate-400 font-semibold mb-1">Product Name:</label>
+          <label class="block text-[#9cb2ba] font-semibold mb-1">Product Name:</label>
           <input type="text" id="prodModalName" placeholder="e.g. Cyber Samurai Oversized Tee"
-            class="w-full bg-black border border-slate-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#2563eb]">
+            class="w-full bg-[#011016] border border-white/15 rounded-xl px-3 py-2 text-[#F2F5F6] focus:outline-none focus:border-[#0CD56F]">
         </div>
 
         <div>
-          <label class="block text-slate-400 font-semibold mb-1">Category:</label>
+          <label class="block text-[#9cb2ba] font-semibold mb-1">Category:</label>
           <select id="prodModalCat"
-            class="w-full bg-black border border-slate-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#2563eb]">
+            class="w-full bg-[#011016] border border-white/15 rounded-xl px-3 py-2 text-[#F2F5F6] focus:outline-none focus:border-[#0CD56F]">
             <option value="DTF Stickers">DTF Stickers</option>
             <option value="Custom Gang Sheets">Custom Gang Sheets</option>
             <option value="Apparel">Apparel & Custom Tees</option>
@@ -1059,29 +1067,29 @@
         </div>
 
         <div>
-          <label class="block text-slate-400 font-semibold mb-1">Dimensions / Spec:</label>
+          <label class="block text-[#9cb2ba] font-semibold mb-1">Dimensions / Spec:</label>
           <input type="text" id="prodModalDims" placeholder="e.g. 10&quot; × 14&quot; Back Print"
-            class="w-full bg-black border border-slate-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#2563eb]">
+            class="w-full bg-[#011016] border border-white/15 rounded-xl px-3 py-2 text-[#F2F5F6] focus:outline-none focus:border-[#0CD56F]">
         </div>
 
         <div>
-          <label class="block text-slate-400 font-semibold mb-1">Price (₹ INR):</label>
+          <label class="block text-[#9cb2ba] font-semibold mb-1">Price (₹ INR):</label>
           <input type="number" id="prodModalPrice" placeholder="e.g. 899"
-            class="w-full bg-black border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-[#2563eb]">
+            class="w-full bg-[#011016] border border-white/15 rounded-xl px-3 py-2 text-[#F2F5F6] font-mono focus:outline-none focus:border-[#0CD56F]">
         </div>
 
         <div class="flex items-center gap-2 pt-1">
           <input type="checkbox" id="prodModalFeatured"
-            class="rounded bg-black border-slate-800 text-[#2563eb] focus:ring-0">
-          <label for="prodModalFeatured" class="text-slate-300 font-medium">Mark as Featured on Homepage</label>
+            class="rounded bg-[#011016] border-white/20 text-[#0CD56F] focus:ring-0">
+          <label for="prodModalFeatured" class="text-[#F2F5F6] font-medium">Mark as Featured on Homepage</label>
         </div>
       </div>
 
-      <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
         <button onclick="closeProductModal()"
-          class="px-3.5 py-2 rounded-xl bg-slate-900 text-slate-300 text-xs font-semibold hover:bg-slate-800 border border-slate-800">Cancel</button>
+          class="px-3.5 py-2 rounded-xl bg-[#071A21] text-[#F2F5F6] text-xs font-semibold hover:bg-[#0A222B] border border-white/15">Cancel</button>
         <button onclick="saveProductFromModal()"
-          class="px-4 py-2 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-black font-black text-xs transition">Save
+          class="px-4 py-2 rounded-xl btn-chrome-primary text-[#011016] font-black text-xs transition">Save
           Product</button>
       </div>
     </div>
@@ -1091,34 +1099,34 @@
   <!-- MODAL 3: NEW ORDER ENTRY                                 -->
   <!-- ======================================================== -->
   <div id="newOrderModal"
-    class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    class="fixed inset-0 bg-[#011016]/85 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
     <div
-      class="bg-dark-900 border border-[#2563eb]/30 rounded-2xl w-full max-w-md overflow-hidden shadow-2xl p-5 space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <h4 class="text-sm font-bold text-white">Create Direct Production Job</h4>
-        <button onclick="closeNewOrderModal()" class="text-slate-400 hover:text-white">
+      class="chrome-card rounded-2xl w-full max-w-md overflow-hidden shadow-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h4 class="text-sm font-bold text-[#F2F5F6]">Create Direct Production Job</h4>
+        <button onclick="closeNewOrderModal()" class="text-[#9cb2ba] hover:text-[#F2F5F6]">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
       <div class="space-y-3 text-xs">
         <div>
-          <label class="block text-slate-400 font-semibold mb-1">Customer / Brand Name:</label>
+          <label class="block text-[#9cb2ba] font-semibold mb-1">Customer / Brand Name:</label>
           <input type="text" id="newOrdCustomer" placeholder="e.g. Vortex Streetwear"
-            class="w-full bg-black border border-slate-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#2563eb]">
+            class="w-full bg-[#011016] border border-white/15 rounded-xl px-3 py-2 text-[#F2F5F6] focus:outline-none focus:border-[#0CD56F]">
         </div>
 
         <div>
-          <label class="block text-slate-400 font-semibold mb-1">WhatsApp / Phone:</label>
+          <label class="block text-[#9cb2ba] font-semibold mb-1">WhatsApp / Phone:</label>
           <input type="text" id="newOrdPhone" placeholder="+91 98765 43210"
-            class="w-full bg-black border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-[#2563eb]">
+            class="w-full bg-[#011016] border border-white/15 rounded-xl px-3 py-2 text-[#F2F5F6] font-mono focus:outline-none focus:border-[#0CD56F]">
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-slate-400 font-semibold mb-1">Job Type:</label>
+            <label class="block text-[#9cb2ba] font-semibold mb-1">Job Type:</label>
             <select id="newOrdType"
-              class="w-full bg-black border border-slate-800 rounded-xl px-2.5 py-2 text-white focus:outline-none focus:border-[#2563eb]">
+              class="w-full bg-[#011016] border border-white/15 rounded-xl px-2.5 py-2 text-[#F2F5F6] focus:outline-none focus:border-[#0CD56F]">
               <option value="Custom Gang Sheet">Custom Gang Sheet</option>
               <option value="Custom Apparel">Custom Apparel</option>
               <option value="DTF Sticker">DTF Sticker</option>
@@ -1126,30 +1134,30 @@
             </select>
           </div>
           <div>
-            <label class="block text-slate-400 font-semibold mb-1">Linear Feet:</label>
+            <label class="block text-[#9cb2ba] font-semibold mb-1">Linear Feet:</label>
             <input type="number" step="0.5" id="newOrdFeet" placeholder="5.0"
-              class="w-full bg-black border border-slate-800 rounded-xl px-2.5 py-2 text-white font-mono focus:outline-none focus:border-[#2563eb]">
+              class="w-full bg-[#011016] border border-white/15 rounded-xl px-2.5 py-2 text-[#F2F5F6] font-mono focus:outline-none focus:border-[#0CD56F]">
           </div>
         </div>
 
         <div>
-          <label class="block text-slate-400 font-semibold mb-1">Job Specification / Notes:</label>
+          <label class="block text-[#9cb2ba] font-semibold mb-1">Job Specification / Notes:</label>
           <input type="text" id="newOrdSpec" placeholder="e.g. 22&quot; × 60&quot; Roll - 300 DPI Transparent"
-            class="w-full bg-black border border-slate-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#2563eb]">
+            class="w-full bg-[#011016] border border-white/15 rounded-xl px-3 py-2 text-[#F2F5F6] focus:outline-none focus:border-[#0CD56F]">
         </div>
 
         <div>
-          <label class="block text-slate-400 font-semibold mb-1">Total Bill (₹ INR):</label>
+          <label class="block text-[#9cb2ba] font-semibold mb-1">Total Bill (₹ INR):</label>
           <input type="number" id="newOrdTotal" placeholder="899"
-            class="w-full bg-black border border-slate-800 rounded-xl px-3 py-2 text-white font-mono font-bold focus:outline-none focus:border-[#2563eb]">
+            class="w-full bg-[#011016] border border-white/15 rounded-xl px-3 py-2 text-[#F2F5F6] font-mono font-bold focus:outline-none focus:border-[#0CD56F]">
         </div>
       </div>
 
-      <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
         <button onclick="closeNewOrderModal()"
-          class="px-3.5 py-2 rounded-xl bg-slate-900 text-slate-300 text-xs font-semibold hover:bg-slate-800 border border-slate-800">Cancel</button>
+          class="px-3.5 py-2 rounded-xl bg-[#071A21] text-[#F2F5F6] text-xs font-semibold hover:bg-[#0A222B] border border-white/15">Cancel</button>
         <button onclick="submitNewOrder()"
-          class="px-4 py-2 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-black font-black text-xs transition">Create
+          class="px-4 py-2 rounded-xl btn-chrome-primary text-[#011016] font-black text-xs transition">Create
           Order</button>
       </div>
     </div>
@@ -1159,54 +1167,54 @@
   <!-- MODAL 4: GANG SHEET TIER ADD / EDIT                      -->
   <!-- ======================================================== -->
   <div id="gangSizeModal"
-    class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    class="fixed inset-0 bg-[#011016]/85 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
     <div
-      class="bg-dark-900 border border-[#2563eb]/30 rounded-2xl w-full max-w-md overflow-hidden shadow-2xl p-5 space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <h4 class="text-sm font-bold text-white">Add 22" Gang Roll Tier</h4>
-        <button onclick="closeGangSizeModal()" class="text-slate-400 hover:text-white">
+      class="chrome-card rounded-2xl w-full max-w-md overflow-hidden shadow-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h4 class="text-sm font-bold text-[#F2F5F6]">Add 22" Gang Roll Tier</h4>
+        <button onclick="closeGangSizeModal()" class="text-[#9cb2ba] hover:text-[#F2F5F6]">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
       <div class="space-y-3 text-xs">
         <div>
-          <label class="block text-slate-400 font-semibold mb-1">Tier Name:</label>
+          <label class="block text-[#9cb2ba] font-semibold mb-1">Tier Name:</label>
           <input type="text" id="newTierName" placeholder="e.g. Master Production Roll"
-            class="w-full bg-black border border-slate-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#2563eb]">
+            class="w-full bg-[#011016] border border-white/15 rounded-xl px-3 py-2 text-[#F2F5F6] focus:outline-none focus:border-[#0CD56F]">
         </div>
 
         <div>
-          <label class="block text-slate-400 font-semibold mb-1">Dimensions:</label>
+          <label class="block text-[#9cb2ba] font-semibold mb-1">Dimensions:</label>
           <input type="text" id="newTierDims" placeholder="e.g. 22&quot; × 180&quot; (15 Ft)"
-            class="w-full bg-black border border-slate-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#2563eb]">
+            class="w-full bg-[#011016] border border-white/15 rounded-xl px-3 py-2 text-[#F2F5F6] focus:outline-none focus:border-[#0CD56F]">
         </div>
 
         <div>
-          <label class="block text-slate-400 font-semibold mb-1">Capacity Guidance:</label>
+          <label class="block text-[#9cb2ba] font-semibold mb-1">Capacity Guidance:</label>
           <input type="text" id="newTierCap" placeholder="e.g. Fits ~70 Logos or 20 Full Fronts"
-            class="w-full bg-black border border-slate-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#2563eb]">
+            class="w-full bg-[#011016] border border-white/15 rounded-xl px-3 py-2 text-[#F2F5F6] focus:outline-none focus:border-[#0CD56F]">
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-slate-400 font-semibold mb-1">Retail Price (₹):</label>
+            <label class="block text-[#9cb2ba] font-semibold mb-1">Retail Price (₹):</label>
             <input type="number" id="newTierPrice" placeholder="2499"
-              class="w-full bg-black border border-slate-800 rounded-xl px-2.5 py-2 text-white font-mono focus:outline-none focus:border-[#2563eb]">
+              class="w-full bg-[#011016] border border-white/15 rounded-xl px-2.5 py-2 text-[#F2F5F6] font-mono focus:outline-none focus:border-[#0CD56F]">
           </div>
           <div>
-            <label class="block text-slate-400 font-semibold mb-1">Consumables Cost (₹):</label>
+            <label class="block text-[#9cb2ba] font-semibold mb-1">Consumables Cost (₹):</label>
             <input type="number" id="newTierCost" placeholder="550"
-              class="w-full bg-black border border-slate-800 rounded-xl px-2.5 py-2 text-white font-mono focus:outline-none focus:border-[#2563eb]">
+              class="w-full bg-[#011016] border border-white/15 rounded-xl px-2.5 py-2 text-[#F2F5F6] font-mono focus:outline-none focus:border-[#0CD56F]">
           </div>
         </div>
       </div>
 
-      <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
         <button onclick="closeGangSizeModal()"
-          class="px-3.5 py-2 rounded-xl bg-slate-900 text-slate-300 text-xs font-semibold hover:bg-slate-800 border border-slate-800">Cancel</button>
+          class="px-3.5 py-2 rounded-xl bg-[#071A21] text-[#F2F5F6] text-xs font-semibold hover:bg-[#0A222B] border border-white/15">Cancel</button>
         <button onclick="saveNewGangTier()"
-          class="px-4 py-2 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-black font-black text-xs transition">Save
+          class="px-4 py-2 rounded-xl btn-chrome-primary text-[#011016] font-black text-xs transition">Save
           Tier</button>
       </div>
     </div>
@@ -1216,35 +1224,35 @@
   <!-- MODAL 5: STOREFRONT LIVE PREVIEW                         -->
   <!-- ======================================================== -->
   <div id="storefrontPreviewModal"
-    class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+    class="fixed inset-0 bg-[#011016]/90 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
     <div
-      class="bg-dark-900 border border-[#2563eb]/30 rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col shadow-2xl">
-      <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-black">
+      class="chrome-card rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col shadow-2xl">
+      <div class="p-4 border-b border-white/10 flex items-center justify-between bg-[#011016]">
         <div class="flex items-center gap-2">
           <span class="w-3 h-3 rounded-full bg-rose-500"></span>
-          <span class="w-3 h-3 rounded-full bg-amber-500"></span>
-          <span class="w-3 h-3 rounded-full bg-[#2563eb]"></span>
-          <span class="text-xs text-slate-400 ml-2 font-mono">https://blackstone-dtf-studio.com (Customer View
+          <span class="w-3 h-3 rounded-full bg-[#FDBE9A]"></span>
+          <span class="w-3 h-3 rounded-full bg-[#0CD56F]"></span>
+          <span class="text-xs text-[#9cb2ba] ml-2 font-mono">https://blackstone-dtf-studio.com (Customer View
             Simulator)</span>
         </div>
-        <button onclick="closeStorefrontPreviewModal()" class="text-slate-400 hover:text-white p-1">
+        <button onclick="closeStorefrontPreviewModal()" class="text-[#9cb2ba] hover:text-[#F2F5F6] p-1">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
-      <div class="flex-1 overflow-y-auto bg-black text-slate-100">
+      <div class="flex-1 overflow-y-auto bg-[#011016] text-[#F2F5F6]">
         <!-- Live Banner -->
         <div id="prevStoreBanner"
-          class="bg-[#2563eb] py-1.5 px-4 text-center text-xs font-black text-black tracking-wide">
+          class="bg-[#0CD56F] py-1.5 px-4 text-center text-xs font-black text-[#011016] tracking-wide">
           <!-- Injected dynamically -->
         </div>
 
         <!-- Simulated Store Header -->
-        <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-black">
-          <div id="prevStoreBrand" class="flex items-center gap-2 font-black text-base text-white tracking-wider">
-            BLACKSTONE <span class="text-[#2563eb]">DTF</span> STUDIO
+        <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-[#011016]">
+          <div id="prevStoreBrand" class="flex items-center gap-2 font-black text-base text-[#F2F5F6] tracking-wider">
+            BLACKSTONE <span class="text-[#0CD56F]">DTF</span> STUDIO
           </div>
-          <div class="flex items-center gap-4 text-xs font-medium text-slate-300">
+          <div class="flex items-center gap-4 text-xs font-medium text-[#9cb2ba]">
             <span>DTF Transfers</span>
             <span>Custom Apparel</span>
             <span>22" Gang Builder</span>
@@ -1254,26 +1262,26 @@
         <!-- Hero section -->
         <div class="px-6 py-10 text-center space-y-3 max-w-2xl mx-auto">
           <span
-            class="px-3 py-1 rounded-full bg-[#2563eb]/15 border border-[#2563eb]/30 text-[#2563eb] font-bold text-xs uppercase tracking-wider">
+            class="px-3 py-1 rounded-full bg-[#FDBE9A]/15 border border-[#FDBE9A]/30 text-[#FDBE9A] font-bold text-xs uppercase tracking-wider">
             Commercial DTF Transfers India
           </span>
-          <h2 id="prevStoreHeadline" class="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight">
+          <h2 id="prevStoreHeadline" class="chrome-heading text-2xl sm:text-3xl font-black tracking-tight leading-tight">
             <!-- Dynamic -->
           </h2>
-          <p id="prevStoreSub" class="text-xs sm:text-sm text-slate-400">
+          <p id="prevStoreSub" class="text-xs sm:text-sm text-[#9cb2ba]">
             <!-- Dynamic -->
           </p>
           <div class="pt-2">
             <button id="prevStoreCta"
-              class="px-6 py-2.5 rounded-xl bg-[#2563eb] font-black text-xs text-black shadow-lg shadow-[#2563eb]/25">
+              class="px-6 py-2.5 rounded-xl btn-chrome-primary font-black text-xs text-[#011016]">
               <!-- Dynamic -->
             </button>
           </div>
         </div>
 
         <!-- Catalog showcase -->
-        <div class="p-6 border-t border-slate-800/80 space-y-4">
-          <h3 class="text-sm font-bold text-white">Featured Studio Catalog</h3>
+        <div class="p-6 border-t border-white/10 space-y-4">
+          <h3 class="text-sm font-bold text-[#F2F5F6]">Featured Studio Catalog</h3>
           <div id="prevStoreProducts" class="grid grid-cols-2 sm:grid-cols-4 gap-4">
             <!-- Dynamic -->
           </div>

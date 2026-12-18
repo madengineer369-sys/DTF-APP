@@ -78,14 +78,14 @@ function switchAdminPreviewMedia(mode) {
     if (!tabImg || !tabVid || !imgEl || !vidEl || !placeholder) return;
 
     if (mode === 'video') {
-        tabVid.className = 'px-2.5 py-1 rounded bg-[#2563eb] text-black font-black';
-        tabImg.className = 'px-2.5 py-1 rounded text-slate-400 hover:text-white font-semibold';
+        tabVid.className = 'px-2.5 py-1 rounded btn-chrome-secondary font-black';
+        tabImg.className = 'px-2.5 py-1 rounded text-[#F2F5F6]/70 hover:text-[#F2F5F6] font-semibold';
         imgEl.classList.add('hidden');
         placeholder.classList.add('hidden');
         vidEl.classList.remove('hidden');
     } else {
-        tabImg.className = 'px-2.5 py-1 rounded bg-[#2563eb] text-black font-black';
-        tabVid.className = 'px-2.5 py-1 rounded text-slate-400 hover:text-white font-semibold';
+        tabImg.className = 'px-2.5 py-1 rounded btn-chrome-primary font-black';
+        tabVid.className = 'px-2.5 py-1 rounded text-[#F2F5F6]/70 hover:text-[#F2F5F6] font-semibold';
         vidEl.classList.add('hidden');
         vidEl.pause();
         const urlInput = document.getElementById('admin-img-url')?.value.trim() || '';
@@ -224,37 +224,37 @@ function renderAdminInventoryTable() {
     tbody.innerHTML = dtfProducts.map(item => {
         const media = getResolvedProductMedia(item);
         return `
-            <tr class="hover:bg-slate-950/60 transition">
+            <tr class="hover:bg-[#0A222B]/60 transition">
                 <td class="py-3 px-3">
                     <div class="flex items-center gap-2">
-                        <div class="w-12 h-12 rounded-xl checkerboard-dark border border-slate-700 flex items-center justify-center overflow-hidden shrink-0 p-1">
+                        <div class="w-12 h-12 rounded-xl checkerboard-dark border border-white/15 flex items-center justify-center overflow-hidden shrink-0 p-1">
                             ${media.imageUrl
                                 ? `<img src="${media.imageUrl}" class="max-h-full max-w-full object-contain rounded" alt="${item.name}">`
                                 : `<div class="scale-50">${item.svgGraphic || ''}</div>`
                             }
                         </div>
                         ${media.hasVideo
-                            ? `<span class="px-2 py-0.5 rounded bg-pink-500/20 border border-pink-500/40 text-pink-300 text-[10px] font-bold"><i class="fa-solid fa-video mr-1"></i>Video</span>`
-                            : `<span class="text-[10px] text-slate-500">Image Only</span>`
+                            ? `<span class="px-2 py-0.5 rounded badge-chrome-peach text-[10px] font-black"><i class="fa-solid fa-video mr-1"></i>Video</span>`
+                            : `<span class="text-[10px] text-[#F2F5F6]/50">Image Only</span>`
                         }
                     </div>
                 </td>
                 <td class="py-3 px-3">
-                    <div class="font-bold text-white">${item.name}</div>
-                    <div class="text-[11px] text-slate-400">${item.category} • <span class="text-[#2563eb] font-semibold">${item.badge}</span></div>
+                    <div class="font-bold text-[#F2F5F6]">${item.name}</div>
+                    <div class="text-[11px] text-[#F2F5F6]/65">${item.category} • <span class="text-[#FDBE9A] font-semibold">${item.badge}</span></div>
                 </td>
                 <td class="py-3 px-3 text-xs">
-                    <div class="text-slate-200 font-medium">${item.dimension}</div>
-                    <div class="text-[#2563eb] text-[11px] font-semibold">${item.paint}</div>
+                    <div class="text-[#F2F5F6]/90 font-medium">${item.dimension}</div>
+                    <div class="text-[#0CD56F] text-[11px] font-semibold">${item.paint}</div>
                 </td>
                 <td class="py-3 px-3">
                     <div class="flex items-center gap-1">
-                        <span class="text-[#2563eb] font-black">₹</span>
-                        <input type="number" value="${item.price}" onchange="adminUpdateStickerPrice('${item.id}', this.value)" class="w-20 px-2 py-1 rounded-lg bg-black border border-slate-700 text-white font-black text-xs focus:border-[#2563eb] focus:outline-none">
+                        <span class="text-[#0CD56F] font-black">₹</span>
+                        <input type="number" value="${item.price}" onchange="adminUpdateStickerPrice('${item.id}', this.value)" class="w-20 px-2 py-1 rounded-lg bg-[#011016] border border-white/15 text-[#F2F5F6] font-black text-xs focus:border-[#0CD56F] focus:outline-none">
                     </div>
                 </td>
                 <td class="py-3 px-3 text-right">
-                    <button onclick="adminDeleteSticker('${item.id}')" class="px-3 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 text-xs font-bold transition">
+                    <button onclick="adminDeleteSticker('${item.id}')" class="px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35 text-xs font-bold transition">
                         <i class="fa-solid fa-trash-can mr-1"></i>Delete
                     </button>
                 </td>

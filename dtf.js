@@ -309,8 +309,8 @@ async function switchLightboxTab(tab) {
     if (!imgContainer || !vidContainer || !videoPlayer || !tabImgBtn || !tabVidBtn) return;
 
     if (tab === 'video') {
-        tabVidBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-pink-600 text-white flex items-center gap-1.5';
-        tabImgBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white flex items-center gap-1.5';
+        tabVidBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-black btn-chrome-secondary flex items-center gap-1.5';
+        tabImgBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-[#071A21]/90 text-[#F2F5F6] border border-white/15 hover:border-white/30 flex items-center gap-1.5 transition';
         imgContainer.classList.add('hidden');
         vidContainer.classList.remove('hidden');
         vidContainer.classList.add('flex');
@@ -329,8 +329,8 @@ async function switchLightboxTab(tab) {
             videoPlayer.play().catch(() => {});
         }
     } else {
-        tabImgBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-[#78cde2] text-black flex items-center gap-1.5';
-        tabVidBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white flex items-center gap-1.5';
+        tabImgBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-black btn-chrome-primary flex items-center gap-1.5';
+        tabVidBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-[#071A21]/90 text-[#F2F5F6] border border-white/15 hover:border-white/30 flex items-center gap-1.5 transition';
         videoPlayer.pause();
         vidContainer.classList.add('hidden');
         vidContainer.classList.remove('flex');
@@ -396,12 +396,12 @@ function renderCart() {
 
     if (cart.length === 0) {
         container.innerHTML = `
-            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-8 text-center space-y-3">
-                <div class="w-12 h-12 rounded-full bg-slate-900 text-slate-500 mx-auto flex items-center justify-center text-xl">
+            <div class="chrome-card rounded-2xl p-8 text-center space-y-3">
+                <div class="w-12 h-12 rounded-full bg-[#011016] border border-white/15 text-[#0CD56F] mx-auto flex items-center justify-center text-xl">
                     <i class="fa-solid fa-cart-shopping"></i>
                 </div>
-                <div class="text-sm font-bold text-white">Your DTF Order Cart is Empty</div>
-                <p class="text-xs text-slate-400">Add ready-to-print DTF stickers or customise your cloth with Name, Logo & Number.</p>
+                <div class="text-sm font-bold text-[#F2F5F6]">Your DTF Order Cart is Empty</div>
+                <p class="text-xs text-[#F2F5F6]/65">Add ready-to-print DTF stickers or customise your cloth with Name, Logo & Number.</p>
             </div>
         `;
         return;
@@ -410,38 +410,38 @@ function renderCart() {
     container.innerHTML = cart.map((item, idx) => {
         const itemTotal = item.price * item.qty;
         return `
-            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
+            <div class="chrome-card rounded-2xl p-3.5 space-y-2.5">
                 <div class="flex items-start justify-between gap-2">
                     <div>
-                        <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded ${item.isCustom ? 'bg-[#78cde2]/15 text-[#78cde2] border border-[#78cde2]/30' : 'bg-slate-800 text-slate-300'}">
+                        <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded ${item.isCustom ? 'badge-chrome-peach' : 'badge-chrome-emerald'}">
                             ${item.isCustom ? 'Custom Cloth Studio' : 'Ready DTF Sticker'}
                         </span>
-                        <h4 class="font-bold text-sm text-white mt-1">${idx + 1}. ${item.name}</h4>
+                        <h4 class="font-bold text-sm text-[#F2F5F6] mt-1.5">${idx + 1}. ${item.name}</h4>
                     </div>
-                    <button onclick="removeCartItem('${item.cartItemId}')" class="text-slate-500 hover:text-rose-400 text-xs p-1" title="Remove Item">
+                    <button onclick="removeCartItem('${item.cartItemId}')" class="text-[#F2F5F6]/50 hover:text-rose-400 text-xs p-1 transition" title="Remove Item">
                         <i class="fa-solid fa-trash-can"></i>
                     </button>
                 </div>
 
-                <div class="text-[11px] text-slate-300 space-y-1 bg-slate-900/90 p-2.5 rounded-xl border border-slate-800/80">
-                    <div><span class="text-slate-400">Dimension:</span> <strong class="text-white">${item.dimension}</strong></div>
-                    <div><span class="text-slate-400">Paint/Ink:</span> <strong class="text-[#78cde2]">${item.paint}</strong></div>
+                <div class="text-[11px] text-[#F2F5F6]/85 space-y-1 bg-[#011016]/85 p-2.5 rounded-xl border border-white/10">
+                    <div><span class="text-[#F2F5F6]/60">Dimension:</span> <strong class="text-[#F2F5F6]">${item.dimension}</strong></div>
+                    <div><span class="text-[#F2F5F6]/60">Paint/Ink:</span> <strong class="text-[#FDBE9A]">${item.paint}</strong></div>
                     ${item.isCustom ? `
-                        <div><span class="text-slate-400">Cloth Color & Side:</span> <strong class="text-white">${item.garmentColor} (${item.placement})</strong></div>
-                        <div><span class="text-slate-400">Custom Name:</span> <strong class="text-[#78cde2]">${item.customName}</strong> | <span class="text-slate-400">No:</span> <strong class="text-[#78cde2]">${item.customNumber}</strong></div>
-                        <div><span class="text-slate-400">Logo File (JPG/PNG):</span> <strong class="text-emerald-300">${item.logoFileName}</strong></div>
-                        ${item.customNotes ? `<div class="text-slate-400 italic">"${item.customNotes}"</div>` : ''}
+                        <div><span class="text-[#F2F5F6]/60">Cloth Color & Side:</span> <strong class="text-[#F2F5F6]">${item.garmentColor} (${item.placement})</strong></div>
+                        <div><span class="text-[#F2F5F6]/60">Custom Name:</span> <strong class="text-[#0CD56F]">${item.customName}</strong> | <span class="text-[#F2F5F6]/60">No:</span> <strong class="text-[#FDBE9A]">${item.customNumber}</strong></div>
+                        <div><span class="text-[#F2F5F6]/60">Logo File (JPG/PNG):</span> <strong class="text-[#0CD56F]">${item.logoFileName}</strong></div>
+                        ${item.customNotes ? `<div class="text-[#F2F5F6]/60 italic">"${item.customNotes}"</div>` : ''}
                     ` : ''}
                 </div>
 
                 <div class="flex items-center justify-between pt-1">
-                    <div class="text-xs text-slate-400">
-                        ₹${item.price} × ${item.qty} = <strong class="text-sm text-[#78cde2]">₹${itemTotal}</strong>
+                    <div class="text-xs text-[#F2F5F6]/70">
+                        ₹${item.price} × ${item.qty} = <strong class="text-sm text-[#0CD56F]">₹${itemTotal}</strong>
                     </div>
-                    <div class="flex items-center bg-slate-900 border border-slate-700 rounded-lg p-0.5">
-                        <button onclick="updateCartItemQty('${item.cartItemId}', -1)" class="w-6 h-6 rounded hover:bg-slate-800 text-xs font-bold text-white">-</button>
-                        <span class="w-7 text-center text-xs font-bold text-white">${item.qty}</span>
-                        <button onclick="updateCartItemQty('${item.cartItemId}', 1)" class="w-6 h-6 rounded hover:bg-slate-800 text-xs font-bold text-white">+</button>
+                    <div class="flex items-center bg-[#011016] border border-white/15 rounded-lg p-0.5">
+                        <button onclick="updateCartItemQty('${item.cartItemId}', -1)" class="w-6 h-6 rounded hover:bg-[#0A222B] text-xs font-bold text-[#F2F5F6]">-</button>
+                        <span class="w-7 text-center text-xs font-bold text-[#F2F5F6]">${item.qty}</span>
+                        <button onclick="updateCartItemQty('${item.cartItemId}', 1)" class="w-6 h-6 rounded hover:bg-[#0A222B] text-xs font-bold text-[#F2F5F6]">+</button>
                     </div>
                 </div>
             </div>
@@ -711,15 +711,15 @@ function lockAdminSession() {
 }
 
 // -------------------------------------------------------------------------
-// 8.5. DARK / LIGHT BACKGROUND THEME CONTROLLER (BLUE & WHITE EDITION)
+// 8.5. DARK CHROME THEME CONTROLLER
 // -------------------------------------------------------------------------
 function getSiteTheme() {
-    return localStorage.getItem('blackstone_site_theme') || 'light';
+    return localStorage.getItem('blackstone_chrome_theme') || 'dark';
 }
 
 function setSiteTheme(mode) {
-    if (mode !== 'light' && mode !== 'dark') mode = 'light';
-    localStorage.setItem('blackstone_site_theme', mode);
+    if (mode !== 'light' && mode !== 'dark') mode = 'dark';
+    localStorage.setItem('blackstone_chrome_theme', mode);
     applySiteTheme(mode);
 }
 
@@ -743,11 +743,11 @@ function applySiteTheme(mode) {
     const lightBtn = document.getElementById('theme-light-btn');
     if (darkBtn && lightBtn) {
         if (isLight) {
-            darkBtn.className = 'px-2 sm:px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-500 hover:text-blue-600 transition flex items-center gap-1.5';
-            lightBtn.className = 'px-2 sm:px-2.5 py-1 rounded-lg text-xs font-black transition flex items-center gap-1.5 bg-blue-600 text-white shadow-sm';
+            darkBtn.className = 'px-2 sm:px-2.5 py-1 rounded-lg text-xs font-semibold text-[#F2F5F6]/70 hover:text-[#F2F5F6] transition flex items-center gap-1.5';
+            lightBtn.className = 'px-2 sm:px-2.5 py-1 rounded-lg text-xs font-black transition flex items-center gap-1.5 btn-chrome-secondary shadow-sm';
         } else {
-            darkBtn.className = 'px-2 sm:px-2.5 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-blue-600 text-white shadow-sm';
-            lightBtn.className = 'px-2 sm:px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition flex items-center gap-1.5';
+            darkBtn.className = 'px-2 sm:px-2.5 py-1 rounded-lg text-xs font-black transition flex items-center gap-1.5 btn-chrome-primary shadow-sm';
+            lightBtn.className = 'px-2 sm:px-2.5 py-1 rounded-lg text-xs font-semibold text-[#F2F5F6]/70 hover:text-[#FDBE9A] transition flex items-center gap-1.5';
         }
     }
 }

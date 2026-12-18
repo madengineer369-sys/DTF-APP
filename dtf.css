@@ -1,76 +1,252 @@
 /* =========================================================================
-   BLACKSTONE DTF STUDIO - MODERN BLUE & WHITE THEME (dtf.css)
-   Clean Royal Blue (#2563eb) & Crisp White (#ffffff) Edition
+   BLACKSTONE DTF STUDIO - FUTURISTIC DARK CHROME-FINISH THEME (dtf.css)
+   Palette:
+     - Primary Background: #011016 (Deep Midnight Teal)
+     - Surfaces / Glass:   #071A21 - #0A222B (backdrop-filter: blur(12px))
+     - Primary Accent:     #0CD56F (Vibrant Emerald Green)
+     - Secondary Accent:   #FDBE9A (Soft Warm Peach / Apricot)
+     - Body Text:          #F2F5F6 (Off-White)
    ========================================================================= */
 
 :root {
-    --brand-blue: #2563eb;
-    --brand-blue-hover: #1d4ed8;
-    --brand-blue-light: #60a5fa;
-    --brand-blue-ice: #eff6ff;
-    --brand-blue-subtle: #dbeafe;
-    --bg-main: #f8fafc;
-    --bg-card: #ffffff;
-    --border-subtle: #e2e8f0;
-    --border-blue: #bfdbfe;
-    --text-primary: #0f172a;
-    --text-secondary: #475569;
+    --bg-primary: #011016;
+    --surface-dark: #071A21;
+    --surface-elevated: #0A222B;
+    --accent-emerald: #0CD56F;
+    --accent-peach: #FDBE9A;
+    --text-body: #F2F5F6;
+    --chrome-border: rgba(255, 255, 255, 0.14);
+    --chrome-highlight: rgba(255, 255, 255, 0.18);
+}
+
+/* Base Canvas */
+html,
+body {
+    background-color: #011016 !important;
+    color: #F2F5F6 !important;
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 7px;
+    height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-    background: #f1f5f9;
+    background: #011016;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #93c5fd;
-    border-radius: 3px;
-    border: 1px solid #bfdbfe;
+    background: #0A222B;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #2563eb;
+    background: #0CD56F;
 }
 
-/* Selection Color: Royal Blue + White */
+/* Selection Color: Emerald + Midnight Teal */
 ::selection {
-    background-color: #2563eb;
-    color: #ffffff;
+    background-color: #0CD56F;
+    color: #011016;
 }
 
-/* DTF Transparency Checkerboards */
-.checkerboard-light,
+/* =========================================================================
+   METALLIC CHROME TYPOGRAPHY
+   ========================================================================= */
+.chrome-heading {
+    background: linear-gradient(135deg, #FFFFFF 0%, #B8C7CC 35%, #FFFFFF 68%, #7D939B 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.chrome-heading .accent-emerald {
+    background: none;
+    -webkit-text-fill-color: #0CD56F;
+    color: #0CD56F;
+    filter: drop-shadow(0 0 12px rgba(12, 213, 111, 0.35));
+}
+
+.chrome-heading .accent-peach {
+    background: none;
+    -webkit-text-fill-color: #FDBE9A;
+    color: #FDBE9A;
+    filter: drop-shadow(0 0 10px rgba(253, 190, 154, 0.3));
+}
+
+/* =========================================================================
+   BEVELED GLASS CARDS & METALLIC SHIMMER
+   ========================================================================= */
+.chrome-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(155deg, rgba(10, 34, 43, 0.80) 0%, rgba(7, 26, 33, 0.88) 100%) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 16px 38px -12px rgba(0, 0, 0, 0.72) !important;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.chrome-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -130%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.05) 38%,
+        rgba(255, 255, 255, 0.16) 50%,
+        rgba(255, 255, 255, 0.05) 62%,
+        transparent 100%
+    );
+    transform: skewX(-22deg);
+    transition: left 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.chrome-card:hover::before {
+    left: 165%;
+}
+
+.chrome-card:hover {
+    border-color: rgba(255, 255, 255, 0.24) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 18px 42px -12px rgba(12, 213, 111, 0.18) !important;
+}
+
+/* Static glass surface without hover transform for large containers / drawers */
+.chrome-surface {
+    background: linear-gradient(155deg, rgba(10, 34, 43, 0.82) 0%, rgba(7, 26, 33, 0.90) 100%) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 16px 38px -12px rgba(0, 0, 0, 0.72);
+}
+
+/* =========================================================================
+   LIQUID-CHROME BUTTONS & ACCESSIBLE BADGES (#011016 TEXT)
+   ========================================================================= */
+.btn-chrome-primary {
+    background: linear-gradient(180deg, #3BEE92 0%, #0CD56F 52%, #09B05B 100%) !important;
+    color: #011016 !important;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 4px 18px rgba(12, 213, 111, 0.28) !important;
+    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-chrome-primary:hover {
+    background: linear-gradient(180deg, #54F5A2 0%, #18E37C 52%, #0AC164 100%) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 0 26px rgba(12, 213, 111, 0.55) !important;
+    transform: translateY(-1px);
+}
+
+.btn-chrome-primary *,
+.badge-chrome-emerald,
+.badge-chrome-emerald * {
+    color: #011016 !important;
+}
+
+.btn-chrome-secondary {
+    background: linear-gradient(180deg, #FFD8C2 0%, #FDBE9A 52%, #F1A275 100%) !important;
+    color: #011016 !important;
+    border: 1px solid rgba(255, 255, 255, 0.38) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 4px 18px rgba(253, 190, 154, 0.24) !important;
+    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-chrome-secondary:hover {
+    background: linear-gradient(180deg, #FFE3D2 0%, #FEC8A9 52%, #F5AF86 100%) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 0 26px rgba(253, 190, 154, 0.5) !important;
+    transform: translateY(-1px);
+}
+
+.btn-chrome-secondary *,
+.badge-chrome-peach,
+.badge-chrome-peach * {
+    color: #011016 !important;
+}
+
+.badge-chrome-emerald {
+    background: linear-gradient(180deg, #3BEE92 0%, #0CD56F 100%) !important;
+    color: #011016 !important;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.badge-chrome-peach {
+    background: linear-gradient(180deg, #FFD8C2 0%, #FDBE9A 100%) !important;
+    color: #011016 !important;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+/* Preserve nested inverse cart badge contrast */
+#cart-badge-count {
+    background-color: #011016 !important;
+    color: #0CD56F !important;
+    border-color: rgba(255, 255, 255, 0.4) !important;
+}
+
+/* =========================================================================
+   AMBIENT LIGHTING ORBS
+   ========================================================================= */
+.ambient-orb-emerald {
+    background: radial-gradient(circle, rgba(12, 213, 111, 0.24) 0%, rgba(12, 213, 111, 0) 70%);
+    filter: blur(55px);
+    pointer-events: none;
+}
+
+.ambient-orb-peach {
+    background: radial-gradient(circle, rgba(253, 190, 154, 0.18) 0%, rgba(253, 190, 154, 0) 70%);
+    filter: blur(60px);
+    pointer-events: none;
+}
+
+/* =========================================================================
+   NAVIGATION & FOOTER CHROME SURFACES
+   ========================================================================= */
+header.chrome-navbar {
+    background: rgba(1, 16, 22, 0.88) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55) !important;
+}
+
+footer.chrome-footer {
+    background: #011016 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+/* DTF Film / Transparency Checkerboards */
+.checkerboard-dark,
 .checkerboard {
-    background-color: #f8fafc;
-    background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+    background-color: #041319;
+    background-image: radial-gradient(rgba(12, 213, 111, 0.14) 1px, transparent 1px);
     background-size: 14px 14px;
 }
 
-.checkerboard-dark {
-    background-color: #0f172a;
-    background-image: radial-gradient(rgba(37, 99, 235, 0.25) 1px, transparent 1px);
+.checkerboard-light {
+    background-color: #eef5f7;
+    background-image: radial-gradient(#94a3b8 1px, transparent 1px);
     background-size: 14px 14px;
 }
 
-/* 3D Puff & Blue Glow FX */
+/* 3D Puff & Glow FX */
 .puff-shadow {
-    filter: drop-shadow(0px 3px 0px rgba(0, 0, 0, 0.12)) drop-shadow(0px 6px 10px rgba(37, 99, 235, 0.15));
+    filter: drop-shadow(0px 3px 0px rgba(0, 0, 0, 0.65)) drop-shadow(0px 6px 12px rgba(0, 0, 0, 0.55));
 }
 
 .neon-glow,
-.cyan-glow,
-.blue-glow {
-    filter: drop-shadow(0px 0px 8px rgba(37, 99, 235, 0.45));
-}
-
-.cyan-box-glow,
-.blue-box-glow {
-    box-shadow: 0 0 20px rgba(37, 99, 235, 0.2);
+.emerald-glow {
+    filter: drop-shadow(0px 0px 12px rgba(12, 213, 111, 0.45));
 }
 
 @keyframes pulse-subtle {
@@ -83,283 +259,36 @@
 }
 
 .animate-cta {
-    animation: pulse-subtle 2.5s infinite ease-in-out;
+    animation: pulse-subtle 2.8s infinite ease-in-out;
 }
 
 .insta-gradient {
     background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
 }
 
-/* =========================================================================
-   BLUE AND WHITE CORE THEME OVERRIDES (Default & html.light)
-   ========================================================================= */
-
-html,
-html.light,
-html.light body,
-body {
-    background-color: #f8fafc;
-    color: #0f172a;
-}
-
-header {
-    background-color: rgba(255, 255, 255, 0.95) !important;
-    border-color: #e2e8f0 !important;
-    box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05) !important;
-}
-
-/* Base Surfaces in Blue & White Theme */
-.bg-black {
-    background-color: #ffffff !important;
-}
-
-.bg-black\/95 {
-    background-color: rgba(255, 255, 255, 0.95) !important;
-}
-
-.bg-black\/80 {
-    background-color: rgba(255, 255, 255, 0.9) !important;
-}
-
-.bg-slate-950 {
-    background-color: #f8fafc !important;
-}
-
-.bg-slate-900 {
-    background-color: #ffffff !important;
-}
-
-.bg-slate-900\/80,
-.bg-slate-900\/60,
-.bg-slate-900\/50,
-.bg-slate-900\/40 {
-    background-color: #f1f5f9 !important;
-}
-
-.bg-slate-800 {
-    background-color: #eff6ff !important;
-}
-
-.bg-dark-900,
-.bg-dark-950 {
-    background-color: #ffffff !important;
-}
-
-.bg-dark-850,
-.bg-dark-800 {
-    background-color: #f8fafc !important;
-}
-
-/* Blue Brand Mapping from legacy cyan */
-.text-\[\#78cde2\] {
-    color: #2563eb !important;
-}
-
-.bg-\[\#78cde2\] {
-    background-color: #2563eb !important;
-    color: #ffffff !important;
-}
-
-.bg-\[\#78cde2\]\/10,
-.bg-\[\#78cde2\]\/15,
-.bg-\[\#78cde2\]\/20,
-.bg-\[\#78cde2\]\/25,
-.bg-\[\#78cde2\]\/30 {
-    background-color: #eff6ff !important;
-    color: #1d4ed8 !important;
-}
-
-.border-\[\#78cde2\],
-.border-\[\#78cde2\]\/20,
-.border-\[\#78cde2\]\/30,
-.border-\[\#78cde2\]\/40 {
-    border-color: #bfdbfe !important;
-}
-
-/* Gradients */
-.from-black {
-    --tw-gradient-from: #eff6ff !important;
-}
-
-.via-slate-950 {
-    --tw-gradient-via: #ffffff !important;
-}
-
-.to-black {
-    --tw-gradient-to: #f8fafc !important;
-}
-
-/* Borders */
-.border-slate-900,
-.border-slate-800,
-.border-slate-700 {
-    border-color: #e2e8f0 !important;
-}
-
-/* Text Colors */
-.text-white {
-    color: #0f172a !important;
-}
-
-.text-slate-100 {
-    color: #1e293b !important;
-}
-
-.text-slate-200 {
-    color: #334155 !important;
-}
-
-.text-slate-300 {
-    color: #475569 !important;
-}
-
-.text-slate-400 {
-    color: #64748b !important;
-}
-
-.text-slate-500 {
-    color: #64748b !important;
-}
-
-/* Ensure white text stays white on blue buttons & badges */
-button.bg-\[\#78cde2\],
-a.bg-\[\#78cde2\],
-.btn-primary,
-.bg-blue-600,
-.bg-blue-700,
-.bg-blue-800,
-.bg-blue-900,
-.bg-red-600,
-.badge-blue {
-    color: #ffffff !important;
-}
-
-button.bg-\[\#78cde2\] i,
-button.bg-\[\#78cde2\] span,
-button.bg-\[\#78cde2\] div,
-a.bg-\[\#78cde2\] i,
-a.bg-\[\#78cde2\] span {
-    color: #ffffff !important;
-}
-
-/* Header cart badge */
-#cart-badge-count {
-    background-color: #2563eb !important;
-    color: #ffffff !important;
-    border-color: #ffffff !important;
-}
-
-/* Inputs & Form Controls */
-input,
+/* Form Inputs in Dark Chrome */
+input:not([type="color"]):not([type="checkbox"]),
 select,
 textarea {
-    background-color: #ffffff !important;
-    color: #0f172a !important;
-    border-color: #cbd5e1 !important;
+    background-color: #011016 !important;
+    color: #F2F5F6 !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
 }
 
 input::placeholder,
 textarea::placeholder {
-    color: #94a3b8 !important;
+    color: rgba(242, 245, 246, 0.42) !important;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
-    border-color: #2563eb !important;
-    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2) !important;
+    border-color: #0CD56F !important;
+    box-shadow: 0 0 0 2px rgba(12, 213, 111, 0.22) !important;
+    outline: none;
 }
 
-/* Interactive elements */
-.hover\:bg-slate-800:hover,
-.hover\:bg-dark-800:hover {
-    background-color: #eff6ff !important;
-    color: #1d4ed8 !important;
-}
-
-/* Theme Toggle Container */
-#header-theme-toggle {
-    background-color: #eff6ff !important;
-    border-color: #bfdbfe !important;
-}
-
-/* Modals & Overlays */
-.fixed.inset-0.bg-black\/80,
-.fixed.inset-0.bg-black\/90,
-.fixed.inset-0.bg-black\/95 {
-    background-color: rgba(15, 23, 42, 0.6) !important;
-}
-
-/* Shadows */
-.shadow-black\/80,
-.shadow-2xl {
-    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.05) !important;
-}
-
-/* Top Announcement bar in Blue & White theme */
-.top-announcement-bar {
-    background-color: #1e40af !important;
-    color: #ffffff !important;
-    border-color: #1d4ed8 !important;
-}
-.top-announcement-bar a,
-.top-announcement-bar span {
-    color: #ffffff !important;
-}
-
-/* =========================================================================
-   OPTIONAL DARK MODE (Activated when html.dark is chosen)
-   ========================================================================= */
-
-html.dark,
-html.dark body {
-    background-color: #090d16 !important;
-    color: #f1f5f9 !important;
-}
-
-html.dark header {
-    background-color: rgba(9, 13, 22, 0.95) !important;
-    border-color: #1e293b !important;
-}
-
-html.dark .bg-black,
-html.dark .bg-slate-900 {
-    background-color: #0f172a !important;
-}
-
-html.dark .bg-slate-950 {
-    background-color: #090d16 !important;
-}
-
-html.dark .text-white {
-    color: #ffffff !important;
-}
-
-html.dark .text-slate-100 {
-    color: #f1f5f9 !important;
-}
-
-html.dark .text-slate-200 {
-    color: #e2e8f0 !important;
-}
-
-html.dark .text-slate-300 {
-    color: #cbd5e1 !important;
-}
-
-html.dark .text-slate-400 {
-    color: #94a3b8 !important;
-}
-
-html.dark .border-slate-800,
-html.dark .border-slate-700 {
-    border-color: #1e293b !important;
-}
-
-html.dark input,
-html.dark select,
-html.dark textarea {
-    background-color: #0f172a !important;
-    color: #ffffff !important;
-    border-color: #334155 !important;
+/* Theme Contrast Switcher (Optional High-Contrast vs Ambient Dark) */
+html.light body {
+    background-color: #02141b !important;
 }

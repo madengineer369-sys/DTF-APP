@@ -11,9 +11,9 @@ function filterCategory(cat) {
     currentCategory = cat;
     document.querySelectorAll('.cat-btn').forEach(btn => {
         if (btn.dataset.cat === cat) {
-            btn.className = 'cat-btn px-4 py-2 rounded-xl text-xs font-black bg-[#2563eb] text-black whitespace-nowrap transition shadow-md shadow-[#2563eb]/25';
+            btn.className = 'cat-btn px-4 py-2 rounded-xl text-xs font-black btn-chrome-primary whitespace-nowrap transition';
         } else {
-            btn.className = 'cat-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition border border-slate-800';
+            btn.className = 'cat-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[#071A21]/90 text-[#F2F5F6]/80 hover:text-[#F2F5F6] hover:border-white/25 whitespace-nowrap transition border border-white/14';
         }
     });
     renderCatalog();
@@ -25,11 +25,11 @@ function setGlobalCardBg(mode) {
     const lightBtn = document.getElementById('bg-light-btn');
     if (!darkBtn || !lightBtn) return;
     if (mode === 'dark') {
-        darkBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-white flex items-center gap-1.5';
-        lightBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-white flex items-center gap-1.5';
+        darkBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-black btn-chrome-primary flex items-center gap-1.5';
+        lightBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-medium text-[#F2F5F6]/70 hover:text-[#F2F5F6] flex items-center gap-1.5';
     } else {
-        lightBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-white flex items-center gap-1.5';
-        darkBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-white flex items-center gap-1.5';
+        lightBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-black btn-chrome-secondary flex items-center gap-1.5';
+        darkBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-medium text-[#F2F5F6]/70 hover:text-[#F2F5F6] flex items-center gap-1.5';
     }
     renderCatalog();
 }
@@ -72,11 +72,11 @@ function renderCatalog() {
 
     if (filtered.length === 0) {
         grid.innerHTML = `
-            <div class="col-span-full bg-slate-900 border border-slate-800 rounded-2xl p-10 text-center space-y-3">
-                <i class="fa-solid fa-magnifying-glass text-3xl text-slate-600"></i>
-                <h3 class="text-base font-bold text-white">No matching DTF stickers found</h3>
-                <p class="text-xs text-slate-400">Try clearing your search or head over to the Custom Cloth Studio to customize your own.</p>
-                <a href="customdtf.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-black font-black text-xs shadow-md shadow-[#2563eb]/20">
+            <div class="col-span-full chrome-card rounded-2xl p-10 text-center space-y-3">
+                <i class="fa-solid fa-magnifying-glass text-3xl text-[#FDBE9A]"></i>
+                <h3 class="text-base font-bold text-[#F2F5F6]">No matching DTF stickers found</h3>
+                <p class="text-xs text-[#F2F5F6]/70">Try clearing your search or head over to the Custom Cloth Studio to customize your own.</p>
+                <a href="customdtf.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl btn-chrome-primary font-black text-xs">
                     <i class="fa-solid fa-shirt"></i> Open Custom Studio
                 </a>
             </div>
@@ -100,28 +100,28 @@ function renderCatalog() {
         }
 
         return `
-            <div class="bg-[#050810] border border-slate-800/80 hover:border-[#2563eb]/60 rounded-2xl overflow-hidden flex flex-col justify-between transition group shadow-lg hover:shadow-[#2563eb]/10">
+            <div class="chrome-card rounded-2xl flex flex-col justify-between group">
                 <div>
                     <!-- Visual Sticker Preview Area (Supports Photo & Video Toggle) -->
-                    <div class="relative h-52 ${bgClass} flex items-center justify-center p-3 transition-colors">
-                        <span class="absolute top-3 left-3 z-10 px-2.5 py-0.5 rounded-full bg-black/90 border border-[#2563eb]/40 text-[10px] font-bold text-[#2563eb]">
+                    <div class="relative h-52 ${bgClass} flex items-center justify-center p-3 transition-colors border-b border-white/10">
+                        <span class="absolute top-3 left-3 z-10 px-2.5 py-0.5 rounded-full badge-chrome-peach text-[10px] font-black tracking-wide">
                             ${item.badge}
                         </span>
 
                         <!-- Photo / Video Switcher Pill on Card -->
                         ${media.hasVideo ? `
-                            <div class="absolute bottom-2.5 left-2.5 z-10 flex items-center bg-black/90 border border-slate-700 rounded-lg p-0.5 text-[10px]">
-                                <button onclick="toggleCardMediaView('${item.id}', 'image')" class="px-2 py-0.5 rounded font-black transition ${activeMode === 'image' ? 'bg-[#2563eb] text-black' : 'text-slate-400 hover:text-white'}">
+                            <div class="absolute bottom-2.5 left-2.5 z-10 flex items-center bg-[#011016]/90 border border-white/15 rounded-lg p-0.5 text-[10px] backdrop-blur-md">
+                                <button onclick="toggleCardMediaView('${item.id}', 'image')" class="px-2 py-0.5 rounded font-black transition ${activeMode === 'image' ? 'btn-chrome-primary' : 'text-[#F2F5F6]/70 hover:text-[#F2F5F6]'}">
                                     <i class="fa-solid fa-image mr-1"></i>Photo
                                 </button>
-                                <button onclick="toggleCardMediaView('${item.id}', 'video')" class="px-2 py-0.5 rounded font-black transition flex items-center gap-1 ${activeMode === 'video' ? 'bg-[#2563eb] text-black' : 'text-[#2563eb] hover:text-white'}">
+                                <button onclick="toggleCardMediaView('${item.id}', 'video')" class="px-2 py-0.5 rounded font-black transition flex items-center gap-1 ${activeMode === 'video' ? 'btn-chrome-secondary' : 'text-[#FDBE9A] hover:text-[#F2F5F6]'}">
                                     <i class="fa-solid fa-play"></i>Video
                                 </button>
                             </div>
                         ` : ''}
 
                         <!-- Fullscreen Zoom Button -->
-                        <button onclick="openMediaLightbox('${item.id}', '${activeMode}')" title="Expand Photo & Video" class="absolute bottom-2.5 right-2.5 z-10 w-7 h-7 rounded-lg bg-black/85 hover:bg-slate-800 text-slate-300 hover:text-[#2563eb] border border-slate-700 flex items-center justify-center text-xs">
+                        <button onclick="openMediaLightbox('${item.id}', '${activeMode}')" title="Expand Photo & Video" class="absolute bottom-2.5 right-2.5 z-10 w-7 h-7 rounded-lg bg-[#011016]/85 hover:bg-[#0A222B] text-[#F2F5F6]/80 hover:text-[#0CD56F] border border-white/15 flex items-center justify-center text-xs transition">
                             <i class="fa-solid fa-expand"></i>
                         </button>
 
@@ -131,19 +131,19 @@ function renderCatalog() {
                     <!-- Sticker Info: Title, Dimension & Paint -->
                     <div class="p-4 space-y-3">
                         <div class="flex items-start justify-between gap-2">
-                            <h3 class="font-bold text-base text-white leading-snug group-hover:text-[#2563eb] transition-colors">${item.name}</h3>
+                            <h3 class="font-bold text-base text-[#F2F5F6] leading-snug group-hover:text-[#0CD56F] transition-colors">${item.name}</h3>
                         </div>
                         
                         <div class="space-y-1.5 text-xs">
-                            <div class="flex items-center gap-2 text-slate-300 bg-black/70 px-2.5 py-1.5 rounded-lg border border-slate-800/80">
-                                <i class="fa-solid fa-ruler-combined text-[#2563eb] w-4 text-center"></i>
-                                <span class="text-slate-400">Dimension:</span>
-                                <strong class="text-white ml-auto text-right">${item.dimension}</strong>
+                            <div class="flex items-center gap-2 text-[#F2F5F6]/85 bg-[#011016]/75 px-2.5 py-1.5 rounded-lg border border-white/10">
+                                <i class="fa-solid fa-ruler-combined text-[#0CD56F] w-4 text-center"></i>
+                                <span class="text-[#F2F5F6]/60">Dimension:</span>
+                                <strong class="text-[#F2F5F6] ml-auto text-right">${item.dimension}</strong>
                             </div>
-                            <div class="flex items-center gap-2 text-slate-300 bg-black/70 px-2.5 py-1.5 rounded-lg border border-slate-800/80">
-                                <i class="fa-solid fa-fill-drip text-[#2563eb] w-4 text-center"></i>
-                                <span class="text-slate-400">Paint:</span>
-                                <strong class="text-[#2563eb] ml-auto text-right">${item.paint}</strong>
+                            <div class="flex items-center gap-2 text-[#F2F5F6]/85 bg-[#011016]/75 px-2.5 py-1.5 rounded-lg border border-white/10">
+                                <i class="fa-solid fa-fill-drip text-[#FDBE9A] w-4 text-center"></i>
+                                <span class="text-[#F2F5F6]/60">Paint:</span>
+                                <strong class="text-[#FDBE9A] ml-auto text-right">${item.paint}</strong>
                             </div>
                         </div>
                     </div>
@@ -151,20 +151,20 @@ function renderCatalog() {
 
                 <!-- Price in INR & Add to Cart Controls -->
                 <div class="p-4 pt-0">
-                    <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
+                    <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
                         <div>
-                            <span class="text-[10px] uppercase font-bold text-slate-400 block">Price / Sticker</span>
-                            <span class="text-xl font-black text-[#2563eb]">₹${item.price}</span>
+                            <span class="text-[10px] uppercase font-bold text-[#F2F5F6]/60 block">Price / Sticker</span>
+                            <span class="text-xl font-black text-[#0CD56F]">₹${item.price}</span>
                         </div>
 
                         <div class="flex items-center gap-2">
-                            <div class="flex items-center bg-black border border-slate-800 rounded-xl p-0.5">
-                                <button onclick="changeCardQty('${item.id}', -1)" class="w-7 h-7 rounded-lg hover:bg-slate-800 text-slate-300 font-bold text-xs">-</button>
-                                <span id="qty-${item.id}" class="w-6 text-center text-xs font-bold text-white">${qty}</span>
-                                <button onclick="changeCardQty('${item.id}', 1)" class="w-7 h-7 rounded-lg hover:bg-slate-800 text-slate-300 font-bold text-xs">+</button>
+                            <div class="flex items-center bg-[#011016] border border-white/15 rounded-xl p-0.5">
+                                <button onclick="changeCardQty('${item.id}', -1)" class="w-7 h-7 rounded-lg hover:bg-[#0A222B] text-[#F2F5F6] font-bold text-xs transition">-</button>
+                                <span id="qty-${item.id}" class="w-6 text-center text-xs font-bold text-[#F2F5F6]">${qty}</span>
+                                <button onclick="changeCardQty('${item.id}', 1)" class="w-7 h-7 rounded-lg hover:bg-[#0A222B] text-[#F2F5F6] font-bold text-xs transition">+</button>
                             </div>
 
-                            <button onclick="addCatalogStickerToCart('${item.id}')" class="px-3.5 py-2 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-black font-black text-xs transition flex items-center gap-1.5 shadow-md shadow-[#2563eb]/20">
+                            <button onclick="addCatalogStickerToCart('${item.id}')" class="px-3.5 py-2 rounded-xl btn-chrome-primary font-black text-xs flex items-center gap-1.5">
                                 <i class="fa-solid fa-cart-plus"></i> Add
                             </button>
                         </div>

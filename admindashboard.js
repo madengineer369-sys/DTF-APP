@@ -282,11 +282,11 @@ function showToast(message, type = 'success') {
   if (!container) return;
   const el = document.createElement('div');
   const colorClasses = type === 'warn'
-    ? 'bg-amber-950/95 border-amber-500/50 text-amber-200'
+    ? 'bg-[#071A21] border-[#FDBE9A]/50 text-[#FDBE9A]'
     : type === 'error'
       ? 'bg-rose-950/95 border-rose-500/50 text-rose-200'
-      : 'bg-slate-900/95 border-emerald-500/50 text-emerald-200';
-  el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-xs font-medium flex items-center justify-between gap-3 transition-all duration-300 ${colorClasses}`;
+      : 'bg-[#071A21] border-[#0CD56F]/50 text-[#0CD56F]';
+  el.className = `pointer-events-auto px-4 py-3 rounded-xl border backdrop-blur-md shadow-xl text-xs font-medium flex items-center justify-between gap-3 transition-all duration-300 ${colorClasses}`;
   el.innerHTML = `<span>${message}</span><button onclick="this.parentElement.remove()" class="text-slate-400 hover:text-white">✕</button>`;
   container.appendChild(el);
   setTimeout(() => {
@@ -308,11 +308,11 @@ function setCurrency(curr) {
   const btnUSD = document.getElementById('currBtnUSD');
   if (btnINR && btnUSD) {
     if (curr === 'INR') {
-      btnINR.className = 'px-2.5 py-1 rounded-md font-bold transition bg-[#2563eb] text-black';
-      btnUSD.className = 'px-2.5 py-1 rounded-md font-semibold transition text-slate-400 hover:text-white';
+      btnINR.className = 'px-2.5 py-1 rounded-md font-black transition btn-chrome-primary';
+      btnUSD.className = 'px-2.5 py-1 rounded-md font-semibold transition text-[#F2F5F6]/70 hover:text-[#F2F5F6]';
     } else {
-      btnUSD.className = 'px-2.5 py-1 rounded-md font-bold transition bg-[#2563eb] text-black';
-      btnINR.className = 'px-2.5 py-1 rounded-md font-semibold transition text-slate-400 hover:text-white';
+      btnUSD.className = 'px-2.5 py-1 rounded-md font-black transition btn-chrome-primary';
+      btnINR.className = 'px-2.5 py-1 rounded-md font-semibold transition text-[#F2F5F6]/70 hover:text-[#F2F5F6]';
     }
   }
   persistState();
@@ -342,9 +342,9 @@ function switchTab(tabId) {
     }
     if (navBtn) {
       if (t === tabId) {
-        navBtn.className = 'nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition bg-[#2563eb]/15 text-[#2563eb] border border-[#2563eb]/40 shadow-sm';
+        navBtn.className = 'nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition bg-[#0CD56F]/15 text-[#0CD56F] border border-[#0CD56F]/40 shadow-sm';
       } else {
-        navBtn.className = 'nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-900/60 transition';
+        navBtn.className = 'nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-[#F2F5F6]/70 hover:text-[#F2F5F6] hover:bg-[#071A21]/80 transition';
       }
     }
   });
@@ -393,28 +393,28 @@ function renderOverview() {
     tbody.innerHTML = state.orders.slice(0, 5).map(o => {
       const thumb = IMAGE_MAP[o.artworkImg] || IMAGE_MAP.samurai;
       return `
-        <tr class="hover:bg-slate-800/40 border-b border-slate-800/60 transition">
-          <td class="py-2.5 px-3 font-mono font-bold text-white flex items-center gap-2">
-            <div class="w-8 h-8 rounded-lg checkerboard-dark border border-slate-700 flex items-center justify-center p-0.5 shrink-0">
+        <tr class="hover:bg-[#0A222B]/50 border-b border-white/10 transition">
+          <td class="py-2.5 px-3 font-mono font-bold text-[#F2F5F6] flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg checkerboard-dark border border-white/15 flex items-center justify-center p-0.5 shrink-0">
               <img src="${thumb}" class="max-h-full max-w-full object-contain" alt="${o.id}">
             </div>
             <span>${o.id}</span>
           </td>
           <td class="py-2.5 px-3">
-            <div class="font-bold text-slate-100 text-xs">${o.customer}</div>
-            <div class="text-[10px] text-slate-400">${o.phone}</div>
+            <div class="font-bold text-[#F2F5F6] text-xs">${o.customer}</div>
+            <div class="text-[10px] text-[#F2F5F6]/60">${o.phone}</div>
           </td>
-          <td class="py-2.5 px-3 text-xs text-slate-200">
+          <td class="py-2.5 px-3 text-xs text-[#F2F5F6]/90">
             <div>${o.spec}</div>
-            <span class="text-[10px] text-cyan-300 font-mono">${o.linearFeet} Linear Ft</span>
+            <span class="text-[10px] text-[#FDBE9A] font-mono">${o.linearFeet} Linear Ft</span>
           </td>
           <td class="py-2.5 px-3">
-            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full ${o.dpiStatus.includes('Verified') ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/15 text-amber-300 border border-amber-500/30'}">${o.dpiStatus}</span>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full ${o.dpiStatus.includes('Verified') ? 'bg-[#0CD56F]/15 text-[#0CD56F] border border-[#0CD56F]/35' : 'bg-[#FDBE9A]/15 text-[#FDBE9A] border border-[#FDBE9A]/35'}">${o.dpiStatus}</span>
           </td>
           <td class="py-2.5 px-3">${renderStageBadge(o.stage)}</td>
-          <td class="py-2.5 px-3 font-mono font-bold text-emerald-400 text-right">${formatMoney(o.totalInr)}</td>
+          <td class="py-2.5 px-3 font-mono font-bold text-[#0CD56F] text-right">${formatMoney(o.totalInr)}</td>
           <td class="py-2.5 px-3 text-right">
-            <button onclick="openArtworkModal('${o.id}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-semibold">Inspect</button>
+            <button onclick="openArtworkModal('${o.id}')" class="px-2.5 py-1 rounded-lg bg-[#0A222B] hover:bg-[#0CD56F] text-[#F2F5F6] hover:text-[#011016] border border-white/15 text-xs font-semibold transition">Inspect</button>
           </td>
         </tr>
       `;
@@ -460,14 +460,14 @@ function renderOverview() {
 
 function renderStageBadge(stage) {
   const map = {
-    'Pending Artwork': 'bg-amber-500/15 text-amber-300 border-amber-500/30',
-    'In Print Queue': 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
-    'Curing & Cut': 'bg-purple-500/15 text-purple-300 border-purple-500/30',
-    'Ready to Pack': 'bg-blue-500/15 text-blue-300 border-blue-500/30',
-    'Shipped': 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+    'Pending Artwork': 'bg-[#FDBE9A]/15 text-[#FDBE9A] border-[#FDBE9A]/35',
+    'In Print Queue': 'bg-[#0CD56F]/15 text-[#0CD56F] border-[#0CD56F]/35',
+    'Curing & Cut': 'bg-[#FDBE9A]/20 text-[#FDBE9A] border-[#FDBE9A]/45',
+    'Ready to Pack': 'bg-white/10 text-[#F2F5F6] border-white/25',
+    'Shipped': 'badge-chrome-emerald'
   };
-  const cls = map[stage] || 'bg-slate-800 text-slate-300 border-slate-700';
-  return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border ${cls}">${stage}</span>`;
+  const cls = map[stage] || 'bg-[#071A21] text-[#F2F5F6] border-white/15';
+  return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border ${cls}">${stage}</span>`;
 }
 
 function initOrUpdateChart(range = '7d') {
@@ -490,7 +490,7 @@ function initOrUpdateChart(range = '7d') {
         {
           label: 'Daily Revenue (₹)',
           data: revData7d,
-          backgroundColor: 'rgba(37, 99, 235, 0.85)',
+          backgroundColor: 'rgba(12, 213, 111, 0.85)',
           borderRadius: 6,
           yAxisID: 'y'
         },
@@ -498,8 +498,8 @@ function initOrUpdateChart(range = '7d') {
           label: 'Linear Feet Printed (Ft)',
           data: linearData7d,
           type: 'line',
-          borderColor: '#1d4ed8',
-          backgroundColor: 'rgba(37, 99, 235, 0.15)',
+          borderColor: '#FDBE9A',
+          backgroundColor: 'rgba(253, 190, 154, 0.18)',
           borderWidth: 2,
           tension: 0.35,
           pointRadius: 4,
@@ -512,23 +512,23 @@ function initOrUpdateChart(range = '7d') {
       maintainAspectRatio: false,
       plugins: {
         legend: {
-          labels: { color: '#94a3b8', font: { family: 'Inter', size: 11 } }
+          labels: { color: '#F2F5F6', font: { family: 'Inter', size: 11 } }
         }
       },
       scales: {
         x: {
-          grid: { color: 'rgba(51, 65, 85, 0.25)' },
-          ticks: { color: '#94a3b8', font: { size: 11 } }
+          grid: { color: 'rgba(255, 255, 255, 0.08)' },
+          ticks: { color: '#F2F5F6', font: { size: 11 } }
         },
         y: {
           position: 'left',
-          grid: { color: 'rgba(51, 65, 85, 0.25)' },
-          ticks: { color: '#94a3b8', font: { size: 11 } }
+          grid: { color: 'rgba(255, 255, 255, 0.08)' },
+          ticks: { color: '#0CD56F', font: { size: 11 } }
         },
         y1: {
           position: 'right',
           grid: { drawOnChartArea: false },
-          ticks: { color: '#22d3ee', font: { size: 11 } }
+          ticks: { color: '#FDBE9A', font: { size: 11 } }
         }
       }
     }
@@ -553,9 +553,9 @@ function setOrderFilter(status) {
   state.orderFilter = status;
   document.querySelectorAll('.order-filter-btn').forEach(btn => {
     if (btn.dataset.status === status) {
-      btn.className = 'order-filter-btn px-3 py-1.5 rounded-lg text-xs font-black bg-[#2563eb] text-black transition';
+      btn.className = 'order-filter-btn px-3 py-1.5 rounded-lg text-xs font-black btn-chrome-primary transition';
     } else {
-      btn.className = 'order-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white bg-slate-900 border border-slate-800 transition';
+      btn.className = 'order-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-[#F2F5F6]/70 hover:text-[#F2F5F6] bg-[#071A21] border border-white/14 transition';
     }
   });
   renderOrdersTable();
@@ -586,34 +586,34 @@ function renderOrdersTable() {
   tbody.innerHTML = filtered.map(o => {
     const thumb = IMAGE_MAP[o.artworkImg] || IMAGE_MAP.samurai;
     return `
-      <tr class="border-b border-slate-800/80 hover:bg-slate-800/40 transition">
-        <td class="py-3 px-4 font-mono font-bold text-white">
-          <div class="hover:text-[#2563eb] cursor-pointer" onclick="openArtworkModal('${o.id}')">${o.id}</div>
-          <div class="text-[10px] text-slate-400 font-sans font-normal">${o.date}</div>
+      <tr class="border-b border-white/10 hover:bg-[#0A222B]/50 transition">
+        <td class="py-3 px-4 font-mono font-bold text-[#F2F5F6]">
+          <div class="hover:text-[#0CD56F] cursor-pointer" onclick="openArtworkModal('${o.id}')">${o.id}</div>
+          <div class="text-[10px] text-[#F2F5F6]/60 font-sans font-normal">${o.date}</div>
         </td>
         <td class="py-3 px-4">
-          <div class="font-bold text-slate-200 text-xs">${o.customer}</div>
-          <a href="https://wa.me/${o.phone.replace(/\D/g, '')}" target="_blank" class="text-[11px] text-[#2563eb] hover:underline flex items-center gap-1">
+          <div class="font-bold text-[#F2F5F6] text-xs">${o.customer}</div>
+          <a href="https://wa.me/${o.phone.replace(/\D/g, '')}" target="_blank" class="text-[11px] text-[#0CD56F] hover:underline flex items-center gap-1">
             <i data-lucide="message-square" class="w-3 h-3"></i> ${o.phone}
           </a>
         </td>
         <td class="py-3 px-4">
-          <div class="text-xs text-slate-100 font-medium">${o.spec}</div>
-          <span class="text-[10px] text-[#2563eb] font-mono">${o.linearFeet} Linear Ft • ${o.type}</span>
+          <div class="text-xs text-[#F2F5F6]/90 font-medium">${o.spec}</div>
+          <span class="text-[10px] text-[#FDBE9A] font-mono">${o.linearFeet} Linear Ft • ${o.type}</span>
         </td>
         <td class="py-3 px-4">
           <div onclick="openArtworkModal('${o.id}')" class="flex items-center gap-2 cursor-pointer group">
-            <div class="w-10 h-10 rounded-lg checkerboard border border-slate-700 flex items-center justify-center p-0.5 shrink-0 group-hover:border-[#2563eb] transition">
+            <div class="w-10 h-10 rounded-lg checkerboard border border-white/15 flex items-center justify-center p-0.5 shrink-0 group-hover:border-[#0CD56F] transition">
               <img src="${thumb}" class="max-h-full max-w-full object-contain rounded" alt="${o.id}">
             </div>
             <div>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full ${o.dpiStatus.includes('Verified') ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/15 text-amber-300 border border-amber-500/30'}">${o.dpiStatus}</span>
-              <div class="text-[10px] text-slate-400 mt-0.5">Click to Preflight</div>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full ${o.dpiStatus.includes('Verified') ? 'bg-[#0CD56F]/15 text-[#0CD56F] border border-[#0CD56F]/35' : 'bg-[#FDBE9A]/15 text-[#FDBE9A] border border-[#FDBE9A]/35'}">${o.dpiStatus}</span>
+              <div class="text-[10px] text-[#F2F5F6]/55 mt-0.5">Click to Preflight</div>
             </div>
           </div>
         </td>
         <td class="py-3 px-4">
-          <select onchange="updateOrderStage('${o.id}', this.value)" class="bg-black border border-slate-700 text-white rounded-lg px-2.5 py-1 text-xs font-semibold focus:border-[#2563eb] focus:outline-none">
+          <select onchange="updateOrderStage('${o.id}', this.value)" class="bg-[#011016] border border-white/15 text-[#F2F5F6] rounded-lg px-2.5 py-1 text-xs font-semibold focus:border-[#0CD56F] focus:outline-none">
             <option value="Pending Artwork" ${o.stage === 'Pending Artwork' ? 'selected' : ''}>Pending Artwork</option>
             <option value="In Print Queue" ${o.stage === 'In Print Queue' ? 'selected' : ''}>In Print Queue</option>
             <option value="Curing & Cut" ${o.stage === 'Curing & Cut' ? 'selected' : ''}>Curing & Cut</option>
@@ -621,18 +621,18 @@ function renderOrdersTable() {
             <option value="Shipped" ${o.stage === 'Shipped' ? 'selected' : ''}>Shipped</option>
           </select>
         </td>
-        <td class="py-3 px-4 font-mono font-extrabold text-[#2563eb] text-right">
+        <td class="py-3 px-4 font-mono font-extrabold text-[#0CD56F] text-right">
           ${formatMoney(o.totalInr)}
         </td>
         <td class="py-3 px-4 text-right">
           <div class="flex items-center justify-end gap-1.5">
-            <button onclick="advanceOrderNextStage('${o.id}')" title="Advance to Next Stage" class="p-1.5 rounded-lg bg-[#2563eb]/15 text-[#2563eb] hover:bg-[#2563eb] hover:text-black font-bold transition">
+            <button onclick="advanceOrderNextStage('${o.id}')" title="Advance to Next Stage" class="p-1.5 rounded-lg bg-[#0CD56F]/15 text-[#0CD56F] hover:bg-[#0CD56F] hover:text-[#011016] font-bold transition">
               <i data-lucide="arrow-right-circle" class="w-4 h-4"></i>
             </button>
-            <button onclick="openArtworkModal('${o.id}')" title="Inspect Preflight" class="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition">
+            <button onclick="openArtworkModal('${o.id}')" title="Inspect Preflight" class="p-1.5 rounded-lg bg-[#0A222B] text-[#F2F5F6]/80 hover:text-[#FDBE9A] border border-white/14 transition">
               <i data-lucide="eye" class="w-4 h-4"></i>
             </button>
-            <button onclick="deleteOrder('${o.id}')" title="Delete Order" class="p-1.5 rounded-lg bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 transition">
+            <button onclick="deleteOrder('${o.id}')" title="Delete Order" class="p-1.5 rounded-lg bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 transition">
               <i data-lucide="trash-2" class="w-4 h-4"></i>
             </button>
           </div>
@@ -821,9 +821,9 @@ function setProductFilter(cat) {
   state.productFilter = cat;
   document.querySelectorAll('.prod-filter-btn').forEach(btn => {
     if (btn.dataset.cat === cat) {
-      btn.className = 'prod-filter-btn px-3 py-1.5 rounded-lg text-xs font-black bg-[#2563eb] text-black transition';
+      btn.className = 'prod-filter-btn px-3 py-1.5 rounded-lg text-xs font-black btn-chrome-primary transition';
     } else {
-      btn.className = 'prod-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white bg-slate-900 border border-slate-800 transition';
+      btn.className = 'prod-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-[#F2F5F6]/70 hover:text-[#F2F5F6] bg-[#071A21] border border-white/14 transition';
     }
   });
   renderProductsGrid();
@@ -848,21 +848,21 @@ function renderProductsGrid() {
   container.innerHTML = filtered.map(p => {
     const img = IMAGE_MAP[p.imageKey] || IMAGE_MAP.samurai;
     return `
-      <div class="bg-[#111827] border ${p.active ? 'border-slate-800/90' : 'border-rose-950/60 opacity-60'} rounded-2xl p-4 flex flex-col justify-between space-y-3 shadow-lg hover:border-slate-700 transition group">
+      <div class="chrome-card ${p.active ? '' : 'opacity-60'} rounded-2xl p-4 flex flex-col justify-between space-y-3 group">
         <div>
-          <div class="relative h-44 checkerboard-dark rounded-xl flex items-center justify-center p-3 mb-3 overflow-hidden">
+          <div class="relative h-44 checkerboard-dark rounded-xl flex items-center justify-center p-3 mb-3 overflow-hidden border border-white/10">
             <img src="${img}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300 drop-shadow-xl" alt="${p.name}">
-            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-950/85 border border-slate-800 text-[#2563eb]">${p.category}</span>
-            ${p.featured ? `<span class="absolute top-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-pink-500/20 border border-pink-500/40 text-pink-300">Featured</span>` : ''}
+            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md text-[10px] font-black badge-chrome-peach">${p.category}</span>
+            ${p.featured ? `<span class="absolute top-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-black badge-chrome-emerald">Featured</span>` : ''}
           </div>
-          <h3 class="font-bold text-sm text-white leading-tight mb-1">${p.name}</h3>
-          <p class="text-[11px] text-slate-400">${p.dims}</p>
+          <h3 class="font-bold text-sm text-[#F2F5F6] leading-tight mb-1">${p.name}</h3>
+          <p class="text-[11px] text-[#F2F5F6]/65">${p.dims}</p>
         </div>
 
-        <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between">
+        <div class="pt-3 border-t border-white/10 flex items-center justify-between">
           <div>
-            <span class="text-[10px] uppercase font-bold text-slate-400 block">Unit Price</span>
-            <span class="text-base font-extrabold text-emerald-400">${formatMoney(p.priceInr)}</span>
+            <span class="text-[10px] uppercase font-bold text-[#F2F5F6]/60 block">Unit Price</span>
+            <span class="text-base font-extrabold text-[#0CD56F]">${formatMoney(p.priceInr)}</span>
           </div>
 
           <div class="flex items-center gap-1.5">
@@ -995,13 +995,13 @@ function renderGangSheetPricing() {
   tbody.innerHTML = state.gangSheetTiers.map(t => {
     const marginPct = Math.round(((t.priceInr - t.costInr) / t.priceInr) * 100);
     return `
-      <tr class="border-b border-slate-800/80 hover:bg-slate-800/40 transition">
-        <td class="py-3 px-3 font-bold text-white">${t.name}</td>
-        <td class="py-3 px-3 font-mono text-cyan-300 text-xs">${t.dims}</td>
-        <td class="py-3 px-3 text-xs text-slate-300">${t.capacity}</td>
-        <td class="py-3 px-3 font-mono font-bold text-white">${formatMoney(t.priceInr)}</td>
-        <td class="py-3 px-3 font-mono text-xs text-slate-400">${formatMoney(t.costInr)}</td>
-        <td class="py-3 px-3 font-mono text-xs font-bold text-emerald-400">${marginPct}% Margin</td>
+      <tr class="border-b border-white/10 hover:bg-[#0A222B]/50 transition">
+        <td class="py-3 px-3 font-bold text-[#F2F5F6]">${t.name}</td>
+        <td class="py-3 px-3 font-mono text-[#FDBE9A] text-xs">${t.dims}</td>
+        <td class="py-3 px-3 text-xs text-[#F2F5F6]/80">${t.capacity}</td>
+        <td class="py-3 px-3 font-mono font-bold text-[#F2F5F6]">${formatMoney(t.priceInr)}</td>
+        <td class="py-3 px-3 font-mono text-xs text-[#F2F5F6]/65">${formatMoney(t.costInr)}</td>
+        <td class="py-3 px-3 font-mono text-xs font-bold text-[#0CD56F]">${marginPct}% Margin</td>
         <td class="py-3 px-3 text-right">
           <div class="flex items-center justify-end gap-1.5">
             <button onclick="toggleGangTier('${t.id}')" title="${t.active ? 'Active' : 'Disabled'}" class="px-2 py-1 rounded text-xs font-bold ${t.active ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-500'}">
@@ -1152,11 +1152,11 @@ function renderWebsiteCMS() {
   const coupCont = document.getElementById('couponsListContainer');
   if (coupCont) {
     coupCont.innerHTML = state.coupons.map(c => `
-      <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs">
+      <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#071A21] border border-white/14 text-xs">
         <div>
-          <span class="font-mono font-bold text-[#2563eb]">${c.code}</span>
-          <span class="ml-2 font-mono text-emerald-400 font-bold">${c.discountPct}% OFF</span>
-          <span class="ml-2 text-[10px] text-slate-400 font-mono">(${c.uses} uses)</span>
+          <span class="font-mono font-bold text-[#0CD56F]">${c.code}</span>
+          <span class="ml-2 font-mono text-[#FDBE9A] font-bold">${c.discountPct}% OFF</span>
+          <span class="ml-2 text-[10px] text-[#F2F5F6]/60 font-mono">(${c.uses} uses)</span>
         </div>
         <div class="flex items-center gap-1.5">
           <button onclick="toggleCoupon('${c.code}')" class="px-2 py-0.5 rounded text-[10px] font-bold ${c.active ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-500'}">
@@ -1263,17 +1263,17 @@ function openStorefrontPreviewModal() {
     grid.innerHTML = state.products.filter(p => p.active).slice(0, 4).map(p => {
       const img = IMAGE_MAP[p.imageKey] || IMAGE_MAP.samurai;
       return `
-        <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 flex flex-col justify-between">
-          <div class="h-28 checkerboard-dark rounded-lg flex items-center justify-center p-2 mb-2">
+        <div class="chrome-card rounded-xl p-3 flex flex-col justify-between">
+          <div class="h-28 checkerboard-dark rounded-lg flex items-center justify-center p-2 mb-2 border border-white/10">
             <img src="${img}" class="max-h-full max-w-full object-contain" alt="${p.name}">
           </div>
           <div>
-            <div class="font-bold text-xs text-white leading-tight">${p.name}</div>
-            <div class="text-[10px] text-slate-400 mt-0.5">${p.dims}</div>
+            <div class="font-bold text-xs text-[#F2F5F6] leading-tight">${p.name}</div>
+            <div class="text-[10px] text-[#F2F5F6]/60 mt-0.5">${p.dims}</div>
           </div>
-          <div class="pt-2 mt-2 border-t border-slate-800 flex items-center justify-between">
-            <span class="text-xs font-black text-[#2563eb]">${formatMoney(p.priceInr)}</span>
-            <span class="text-[10px] font-black px-2 py-0.5 rounded bg-[#2563eb] text-black">Add</span>
+          <div class="pt-2 mt-2 border-t border-white/10 flex items-center justify-between">
+            <span class="text-xs font-black text-[#0CD56F]">${formatMoney(p.priceInr)}</span>
+            <span class="text-[10px] font-black px-2 py-0.5 rounded badge-chrome-emerald">Add</span>
           </div>
         </div>
       `;
@@ -1296,32 +1296,32 @@ function renderInventory() {
   container.innerHTML = state.inventory.map(i => {
     const isLow = i.stockPct <= i.minPct;
     return `
-      <div class="bg-[#111827] border ${isLow ? 'border-amber-500/50 bg-amber-950/10' : 'border-slate-800/90'} rounded-2xl p-5 flex flex-col justify-between space-y-4 shadow-lg">
+      <div class="chrome-card ${isLow ? 'border-[#FDBE9A]/50' : ''} rounded-2xl p-5 flex flex-col justify-between space-y-4">
         <div>
           <div class="flex items-center justify-between gap-2 mb-2">
-            <span class="px-2 py-0.5 rounded text-[10px] font-bold ${isLow ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : 'bg-slate-800 text-slate-300'}">${i.category}</span>
-            <span class="text-xs font-bold ${isLow ? 'text-amber-400 animate-pulse' : 'text-emerald-400'}">${i.status}</span>
+            <span class="px-2 py-0.5 rounded text-[10px] font-black ${isLow ? 'badge-chrome-peach' : 'bg-[#011016] text-[#F2F5F6]/80 border border-white/14'}">${i.category}</span>
+            <span class="text-xs font-bold ${isLow ? 'text-[#FDBE9A] animate-pulse' : 'text-[#0CD56F]'}">${i.status}</span>
           </div>
-          <h3 class="font-bold text-sm text-white">${i.name}</h3>
-          <p class="text-xs text-slate-400 font-mono mt-0.5">${i.unit}</p>
+          <h3 class="font-bold text-sm text-[#F2F5F6]">${i.name}</h3>
+          <p class="text-xs text-[#F2F5F6]/65 font-mono mt-0.5">${i.unit}</p>
         </div>
 
         <div>
           <div class="flex items-center justify-between text-xs font-mono mb-1">
-            <span class="text-slate-400">Tank Capacity</span>
-            <span class="${isLow ? 'text-amber-400 font-bold' : 'text-white'}">${i.stockPct}%</span>
+            <span class="text-[#F2F5F6]/65">Tank Capacity</span>
+            <span class="${isLow ? 'text-[#FDBE9A] font-bold' : 'text-[#F2F5F6]'}">${i.stockPct}%</span>
           </div>
-          <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
-            <div class="h-full rounded-full transition-all duration-500 ${isLow ? 'bg-amber-500' : 'bg-emerald-500'}" style="width: ${i.stockPct}%"></div>
+          <div class="w-full h-2 rounded-full bg-[#011016] border border-white/10 overflow-hidden">
+            <div class="h-full rounded-full transition-all duration-500 ${isLow ? 'bg-[#FDBE9A]' : 'bg-[#0CD56F]'}" style="width: ${i.stockPct}%"></div>
           </div>
         </div>
 
-        <div class="pt-2 border-t border-slate-800 flex items-center justify-between gap-2">
+        <div class="pt-2 border-t border-white/10 flex items-center justify-between gap-2">
           <div class="flex items-center gap-1">
-            <button onclick="adjustInventory('${i.id}', -5)" class="w-7 h-7 rounded bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs">-5%</button>
-            <button onclick="adjustInventory('${i.id}', 10)" class="w-7 h-7 rounded bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs">+10%</button>
+            <button onclick="adjustInventory('${i.id}', -5)" class="w-7 h-7 rounded bg-[#011016] hover:bg-[#0A222B] border border-white/14 text-[#F2F5F6] font-bold text-xs">-5%</button>
+            <button onclick="adjustInventory('${i.id}', 10)" class="w-7 h-7 rounded bg-[#011016] hover:bg-[#0A222B] border border-white/14 text-[#F2F5F6] font-bold text-xs">+10%</button>
           </div>
-          <button onclick="adjustInventory('${i.id}', 100 - ${i.stockPct})" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition">
+          <button onclick="adjustInventory('${i.id}', 100 - ${i.stockPct})" class="px-3 py-1.5 rounded-lg btn-chrome-primary font-black text-xs">
             Full Refill
           </button>
         </div>
@@ -1523,12 +1523,12 @@ function switchCodeTab(tab) {
   if (!display) return;
 
   if (tab === 'sql') {
-    if (sqlBtn) sqlBtn.className = 'px-3 py-1 rounded-md font-bold bg-[#2563eb] text-black';
-    if (jsBtn) jsBtn.className = 'px-3 py-1 rounded-md font-semibold text-slate-400 hover:text-white';
+    if (sqlBtn) sqlBtn.className = 'px-3 py-1 rounded-md font-black btn-chrome-primary';
+    if (jsBtn) jsBtn.className = 'px-3 py-1 rounded-md font-semibold text-[#F2F5F6]/70 hover:text-[#F2F5F6]';
     display.textContent = SUPABASE_SQL_SCHEMA;
   } else {
-    if (jsBtn) jsBtn.className = 'px-3 py-1 rounded-md font-bold bg-[#2563eb] text-black';
-    if (sqlBtn) sqlBtn.className = 'px-3 py-1 rounded-md font-semibold text-slate-400 hover:text-white';
+    if (jsBtn) jsBtn.className = 'px-3 py-1 rounded-md font-black btn-chrome-primary';
+    if (sqlBtn) sqlBtn.className = 'px-3 py-1 rounded-md font-semibold text-[#F2F5F6]/70 hover:text-[#F2F5F6]';
     display.textContent = SUPABASE_FRONTEND_JS;
   }
 }
@@ -1748,15 +1748,15 @@ function lockDashboardSession() {
 }
 
 // ==========================================
-// DARK / LIGHT BACKGROUND THEME CONTROLLER (BLUE & WHITE EDITION)
+// DARK CHROME THEME CONTROLLER
 // ==========================================
 function getSiteTheme() {
-  return localStorage.getItem('blackstone_site_theme') || 'light';
+  return localStorage.getItem('blackstone_chrome_theme') || 'dark';
 }
 
 function setSiteTheme(mode) {
-  if (mode !== 'light' && mode !== 'dark') mode = 'light';
-  localStorage.setItem('blackstone_site_theme', mode);
+  if (mode !== 'light' && mode !== 'dark') mode = 'dark';
+  localStorage.setItem('blackstone_chrome_theme', mode);
   applySiteTheme(mode);
 }
 
@@ -1780,11 +1780,11 @@ function applySiteTheme(mode) {
   const lightBtn = document.getElementById('adminThemeLightBtn');
   if (darkBtn && lightBtn) {
     if (isLight) {
-      darkBtn.className = 'px-2 py-1 rounded-md font-semibold transition flex items-center gap-1 text-slate-500 hover:text-blue-600 text-[11px]';
-      lightBtn.className = 'px-2 py-1 rounded-md font-black transition flex items-center gap-1 bg-blue-600 text-white text-[11px] shadow-sm';
+      darkBtn.className = 'px-2 py-1 rounded-md font-semibold transition flex items-center gap-1 text-[#F2F5F6]/70 hover:text-[#F2F5F6] text-[11px]';
+      lightBtn.className = 'px-2 py-1 rounded-md font-black transition flex items-center gap-1 btn-chrome-secondary text-[11px] shadow-sm';
     } else {
-      darkBtn.className = 'px-2 py-1 rounded-md font-black transition flex items-center gap-1 bg-blue-600 text-white text-[11px] shadow-sm';
-      lightBtn.className = 'px-2 py-1 rounded-md font-semibold transition flex items-center gap-1 text-slate-400 hover:text-white text-[11px]';
+      darkBtn.className = 'px-2 py-1 rounded-md font-black transition flex items-center gap-1 btn-chrome-primary text-[11px] shadow-sm';
+      lightBtn.className = 'px-2 py-1 rounded-md font-semibold transition flex items-center gap-1 text-[#F2F5F6]/70 hover:text-[#FDBE9A] text-[11px]';
     }
   }
 
@@ -1792,11 +1792,11 @@ function applySiteTheme(mode) {
   const wsLightBtn = document.getElementById('adminWsLightBtn');
   if (wsDarkBtn && wsLightBtn) {
     if (isLight) {
-      wsDarkBtn.className = 'px-2.5 py-1 rounded-md font-semibold transition flex items-center gap-1.5 text-slate-500 hover:text-blue-600';
-      wsLightBtn.className = 'px-2.5 py-1 rounded-md font-black transition flex items-center gap-1.5 bg-blue-600 text-white shadow-sm';
+      wsDarkBtn.className = 'px-2.5 py-1 rounded-md font-semibold transition flex items-center gap-1.5 text-[#F2F5F6]/70 hover:text-[#F2F5F6]';
+      wsLightBtn.className = 'px-2.5 py-1 rounded-md font-black transition flex items-center gap-1.5 btn-chrome-secondary shadow-sm';
     } else {
-      wsDarkBtn.className = 'px-2.5 py-1 rounded-md font-black transition flex items-center gap-1.5 bg-blue-600 text-white shadow-sm';
-      wsLightBtn.className = 'px-2.5 py-1 rounded-md font-semibold transition flex items-center gap-1.5 text-slate-400 hover:text-white';
+      wsDarkBtn.className = 'px-2.5 py-1 rounded-md font-black transition flex items-center gap-1.5 btn-chrome-primary shadow-sm';
+      wsLightBtn.className = 'px-2.5 py-1 rounded-md font-semibold transition flex items-center gap-1.5 text-[#F2F5F6]/70 hover:text-[#FDBE9A]';
     }
   }
 
