@@ -770,9 +770,9 @@ function toggleArtworkBg() {
   const cont = document.getElementById('artModalPreviewContainer');
   if (cont) {
     if (artworkDarkBg) {
-      cont.className = 'checkerboard-dark rounded-xl border border-slate-700 h-64 flex items-center justify-center p-4 relative overflow-hidden';
+      cont.className = 'checkerboard-dark w-full h-72 rounded-xl border border-white/15 flex items-center justify-center p-4 relative transition-colors duration-200 overflow-hidden';
     } else {
-      cont.className = 'checkerboard rounded-xl border border-slate-700 h-64 flex items-center justify-center p-4 relative overflow-hidden';
+      cont.className = 'checkerboard-light w-full h-72 rounded-xl border border-white/15 flex items-center justify-center p-4 relative transition-colors duration-200 overflow-hidden';
     }
   }
 }
@@ -784,6 +784,21 @@ function zoomArtworkPreview() {
     if (artworkZoomed) img.classList.add('is-zoomed');
     else img.classList.remove('is-zoomed');
   }
+}
+
+function downloadArtworkMockup() {
+  const img = document.getElementById('artModalImg');
+  if (!img || !img.src) {
+    showToast('No artwork preview loaded to download.', 'warn');
+    return;
+  }
+  const a = document.createElement('a');
+  a.href = img.src;
+  a.download = `${state.activeArtworkOrderId || 'blackstone-artwork'}-preflight.png`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  showToast('Downloading artwork preview...');
 }
 
 function approveArtworkForPrint() {

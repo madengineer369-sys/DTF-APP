@@ -7,8 +7,8 @@
         {
             "type": "chrome",
             "request": "launch",
-            "name": "Open dtf_sticker_custom_cloth_studio (1).html",
-            "file": "d:\\DTF APP\\dtf_sticker_custom_cloth_studio (1).html"
+            "name": "Open index.html",
+            "file": "d:\\DTF APP\\index.html"
         }
     ]
 }
