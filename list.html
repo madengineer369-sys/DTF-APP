@@ -193,7 +193,7 @@
                     <i class="fa-solid fa-gear text-[#F2F5F6]/50 text-[11px]"></i>
                 </button>
 
-                <button onclick="toggleCartDrawer(true)"
+                <a href="order.html"
                     class="relative px-3.5 sm:px-4 py-2.5 rounded-xl btn-chrome-primary font-black text-xs sm:text-sm transition flex items-center gap-2.5">
                     <div class="relative">
                         <i class="fa-solid fa-bag-shopping text-base"></i>
@@ -204,7 +204,7 @@
                         <div class="text-[10px] font-bold uppercase opacity-75">Order Cart</div>
                         <div id="header-cart-total" class="font-black">₹0</div>
                     </div>
-                </button>
+                </a>
             </div>
         </div>
     </header>
@@ -576,15 +576,15 @@
             </div>
 
             <div class="grid grid-cols-1 gap-2 pt-1">
-                <button onclick="placeOrderOnWhatsApp(false)"
+                <a href="order.html"
                     class="w-full py-3.5 px-4 rounded-xl btn-chrome-primary font-black text-sm flex items-center justify-center gap-2">
                     <i class="fa-brands fa-whatsapp text-lg"></i>
-                    <span>Place Order on WhatsApp Business</span>
-                </button>
-                <button onclick="placeOrderOnWhatsApp(true)"
+                    <span>Proceed to Order Processing Page →</span>
+                </a>
+                <button onclick="placeOrderOnWhatsApp(false)"
                     class="w-full py-2.5 px-3 rounded-xl btn-chrome-secondary font-black text-xs flex items-center justify-center gap-1.5">
-                    <i class="fa-regular fa-eye"></i>
-                    <span>Preview Formatted WhatsApp Message</span>
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>Quick WhatsApp Checkout</span>
                 </button>
             </div>
         </div>
