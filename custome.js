@@ -20,16 +20,20 @@ function setCustomGarmentType(typeLabel, basePrice) {
 
     const btnTshirt = document.getElementById('gtype-tshirt');
     const btnHoodie = document.getElementById('gtype-hoodie');
+    const btnInstHoodie = document.getElementById('gtype-inst-hoodie');
     const btnDtf = document.getElementById('gtype-dtf');
-    if (btnTshirt && btnHoodie && btnDtf) {
-        [btnTshirt, btnHoodie, btnDtf].forEach(b => b.className = 'px-2.5 py-1 rounded-lg font-medium text-[#F2F5F6]/70 hover:text-[#F2F5F6] transition');
-    }
+    [btnTshirt, btnHoodie, btnInstHoodie, btnDtf].forEach(b => {
+        if (b) b.className = 'px-2.5 py-1 rounded-lg font-medium text-[#F2F5F6]/70 hover:text-[#F2F5F6] transition';
+    });
 
     const garmentPath = document.getElementById('garment-path');
     if (garmentPath) {
         if (typeLabel.includes('T-Shirt')) {
             if (btnTshirt) btnTshirt.className = 'px-2.5 py-1 rounded-lg font-black btn-chrome-primary transition';
             garmentPath.setAttribute('d', 'M85,20 L115,20 C125,40 175,40 185,20 L215,20 L280,75 L250,125 L215,100 L215,295 L85,295 L85,100 L50,125 L20,75 Z');
+        } else if (typeLabel.includes('Institute Hoodie')) {
+            if (btnInstHoodie) btnInstHoodie.className = 'px-2.5 py-1 rounded-lg font-black btn-chrome-primary transition';
+            garmentPath.setAttribute('d', 'M95,25 C110,5 190,5 205,25 L230,30 L285,115 L250,145 L220,95 L220,295 L80,295 L80,95 L50,145 L15,115 L70,30 Z');
         } else if (typeLabel.includes('Hoodie')) {
             if (btnHoodie) btnHoodie.className = 'px-2.5 py-1 rounded-lg font-black btn-chrome-primary transition';
             garmentPath.setAttribute('d', 'M95,25 C110,5 190,5 205,25 L230,30 L285,115 L250,145 L220,95 L220,295 L80,295 L80,95 L50,145 L15,115 L70,30 Z');

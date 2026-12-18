@@ -94,9 +94,12 @@ function renderCatalog() {
         if (activeMode === 'video' && media.videoUrl) {
             visualContent = `<video src="${media.videoUrl}" controls autoplay muted loop playsinline class="w-full h-full object-cover rounded-xl shadow-lg"></video>`;
         } else if (media.imageUrl) {
-            visualContent = `<img src="${media.imageUrl}" alt="${item.name}" onclick="openMediaLightbox('${item.id}', 'image')" class="max-h-44 w-auto object-contain rounded drop-shadow-xl cursor-pointer group-hover:scale-105 transition-transform duration-300" />`;
+            visualContent = `
+                <img src="${media.imageUrl}" alt="${item.name}" loading="eager" onclick="openMediaLightbox('${item.id}', 'image')" onerror="this.classList.add('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');" class="max-h-44 max-w-full w-auto h-auto object-contain rounded drop-shadow-xl cursor-pointer group-hover:scale-105 transition-transform duration-300 relative z-[1]" />
+                <div onclick="openMediaLightbox('${item.id}', 'image')" class="hidden cursor-pointer group-hover:scale-110 transition-transform duration-300">${item.svgGraphic || '<div class=\"text-center text-xs text-[#F2F5F6]/60\"><i class=\"fa-solid fa-image text-2xl text-[#0CD56F] block mb-1\"></i>Preview Ready</div>'}</div>
+            `;
         } else {
-            visualContent = `<div onclick="openMediaLightbox('${item.id}', 'image')" class="cursor-pointer group-hover:scale-110 transition-transform duration-300">${item.svgGraphic || ''}</div>`;
+            visualContent = `<div onclick="openMediaLightbox('${item.id}', 'image')" class="cursor-pointer group-hover:scale-110 transition-transform duration-300">${item.svgGraphic || '<div class=\"text-center text-xs text-[#F2F5F6]/60\"><i class=\"fa-solid fa-image text-2xl text-[#0CD56F] block mb-1\"></i>No Preview</div>'}</div>`;
         }
 
         return `
@@ -203,6 +206,7 @@ function addCatalogStickerToCart(productId) {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+    await loadAllMediaFromIDB();
     dtfProducts.forEach(p => { cardQuantities[p.id] = 1; });
     renderCatalog();
 
@@ -213,7 +217,12 @@ document.addEventListener('DOMContentLoaded', async () => {
                 cloudProducts.forEach(cp => {
                     const idx = dtfProducts.findIndex(p => p.id === cp.id);
                     if (idx > -1) {
-                        dtfProducts[idx] = Object.assign({}, dtfProducts[idx], cp);
+                        const existing = dtfProducts[idx];
+                        dtfProducts[idx] = Object.assign({}, existing, cp, {
+                            externalImageUrl: cp.externalImageUrl || existing.externalImageUrl || '',
+                            imageDataUrl: cp.imageDataUrl || existing.imageDataUrl || '',
+                            svgGraphic: existing.svgGraphic || cp.svgGraphic
+                        });
                     } else {
                         dtfProducts.unshift(cp);
                     }
@@ -223,6 +232,18 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         } catch (e) {
             console.warn('Supabase catalog load:', e);
+        }
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const publishedId = params.get('published');
+    if (publishedId) {
+        filterCategory('All');
+        const anchor = document.getElementById('catalog-grid-anchor');
+        if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const publishedItem = dtfProducts.find(p => p.id === publishedId);
+        if (publishedItem) {
+            showToast(`"${publishedItem.name}" is now live in All Stickers!`);
         }
     }
 });

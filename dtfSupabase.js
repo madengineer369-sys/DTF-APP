@@ -40,10 +40,11 @@ async function fetchSupabaseProducts() {
                 name: p.name,
                 category: p.category || 'DTF Stickers',
                 dimension: p.dims || '8 x 10 inch',
-                paint: 'Matte CMYK+White Ink',
+                paint: p.paint || 'Matte CMYK+White Ink',
                 price: Number(p.price_inr) || 99,
-                badge: p.featured ? 'Featured' : 'Popular',
+                badge: p.featured ? 'Featured' : (p.badge || 'Popular'),
                 externalImageUrl: p.image_url || '',
+                imageDataUrl: p.image_url || '',
                 hasDemoVideo: false
             }));
         }
@@ -85,11 +86,44 @@ async function sendOrderToSupabase(orderData) {
     }
 }
 
+// Helper: Upload data URL or Blob to Supabase Storage bucket ('dtf-artworks')
+async function uploadMediaToSupabaseStorage(productId, imageDataUrl, videoBlob) {
+    const sb = getSupabaseClient();
+    const out = { imageUrl: '', videoUrl: '' };
+    if (!sb) return out;
+
+    try {
+        if (imageDataUrl && imageDataUrl.startsWith('data:')) {
+            const res = await fetch(imageDataUrl);
+            const blob = await res.blob();
+            const ext = blob.type && blob.type.includes('webp') ? 'webp' : 'png';
+            const path = `stickers/${productId}.${ext}`;
+            const { error } = await sb.storage.from('dtf-artworks').upload(path, blob, { upsert: true, contentType: blob.type || 'image/png' });
+            if (!error) {
+                const { data } = sb.storage.from('dtf-artworks').getPublicUrl(path);
+                if (data && data.publicUrl) out.imageUrl = data.publicUrl;
+            }
+        }
+        if (videoBlob) {
+            const vPath = `stickers/${productId}-demo.webm`;
+            const { error } = await sb.storage.from('dtf-artworks').upload(vPath, videoBlob, { upsert: true, contentType: videoBlob.type || 'video/webm' });
+            if (!error) {
+                const { data } = sb.storage.from('dtf-artworks').getPublicUrl(vPath);
+                if (data && data.publicUrl) out.videoUrl = data.publicUrl;
+            }
+        }
+    } catch (e) {
+        console.warn('Supabase storage upload skipped, using inline fallback:', e);
+    }
+    return out;
+}
+
 // 3. Save newly uploaded product from admin.js to Supabase dtf_products
 async function syncProductToSupabase(product) {
     const sb = getSupabaseClient();
     if (!sb) return false;
     try {
+        const resolvedImage = product.externalImageUrl || product.imageDataUrl || '';
         const { error } = await sb
             .from('dtf_products')
             .upsert([{
@@ -98,7 +132,7 @@ async function syncProductToSupabase(product) {
                 category: product.category,
                 dims: product.dimension,
                 price_inr: product.price,
-                image_url: product.externalImageUrl || '',
+                image_url: resolvedImage,
                 featured: product.badge === 'Bestseller' || product.badge === 'Featured',
                 active: true,
                 sales_count: 0

@@ -128,14 +128,54 @@ const defaultDtfProducts = [
         badge: 'Trending in India',
         hasDemoVideo: true,
         svgGraphic: `<svg viewBox="0 0 120 120" class="w-32 h-32"><circle cx="60" cy="60" r="46" fill="#18181b" stroke="#f59e0b" stroke-width="5"/><text x="60" y="68" text-anchor="middle" fill="#f59e0b" font-family="Bebas Neue" font-size="23" letter-spacing="1">MAHAKAAL</text></svg>`
+    },
+    {
+        id: 'DTF-105',
+        name: 'Institute & College Custom Logo Hoodie Print',
+        category: 'Institute Hoodie',
+        dimension: '10 x 12 inch (Hoodie Back + Chest)',
+        paint: 'Matte CMYK+White Ink',
+        price: 499,
+        badge: 'Institute Bulk',
+        hasDemoVideo: true,
+        svgGraphic: `<svg viewBox="0 0 120 120" class="w-32 h-32"><path d="M36 26 C44 16 76 16 84 26 L98 34 L108 62 L92 70 L84 52 L84 102 L36 102 L36 52 L28 70 L12 62 L22 34 Z" fill="#071A21" stroke="#0CD56F" stroke-width="3"/><text x="60" y="62" text-anchor="middle" fill="#FDBE9A" font-family="Bebas Neue" font-size="16" letter-spacing="1">INSTITUTE</text><text x="60" y="78" text-anchor="middle" fill="#0CD56F" font-family="Inter" font-weight="800" font-size="8">HOODIE PRINT</text></svg>`
     }
 ];
 
 // Load catalog from localStorage or fall back to defaults
 let dtfProducts = JSON.parse(localStorage.getItem('blackstone_dtf_catalog') || 'null') || defaultDtfProducts;
 
+// Seed Institute Hoodie starter item once for existing browsers with cached catalog
+if (!localStorage.getItem('blackstone_inst_hoodie_seeded')) {
+    if (!dtfProducts.some(p => p.id === 'DTF-105' || p.category === 'Institute Hoodie')) {
+        const instStarter = defaultDtfProducts.find(p => p.id === 'DTF-105');
+        if (instStarter) dtfProducts.push(instStarter);
+    }
+    localStorage.setItem('blackstone_inst_hoodie_seeded', 'true');
+}
+
 function saveCatalogToStorage() {
-    localStorage.setItem('blackstone_dtf_catalog', JSON.stringify(dtfProducts));
+    try {
+        localStorage.setItem('blackstone_dtf_catalog', JSON.stringify(dtfProducts));
+    } catch (err) {
+        // Fallback if huge inline data URLs hit localStorage quota; IndexedDB still holds media
+        try {
+            const slimCatalog = dtfProducts.map(item => {
+                if (item.imageDataUrl && item.imageDataUrl.length > 40000) {
+                    const copy = Object.assign({}, item);
+                    delete copy.imageDataUrl;
+                    if (copy.externalImageUrl && copy.externalImageUrl.startsWith('data:')) {
+                        copy.externalImageUrl = '';
+                    }
+                    return copy;
+                }
+                return item;
+            });
+            localStorage.setItem('blackstone_dtf_catalog', JSON.stringify(slimCatalog));
+        } catch (e2) {
+            console.warn('localStorage catalog fallback:', e2);
+        }
+    }
 }
 
 // -------------------------------------------------------------------------
@@ -163,7 +203,7 @@ let isAdminUnlocked = sessionStorage.getItem('blackstone_admin_unlocked') === 't
 // -------------------------------------------------------------------------
 function getResolvedProductMedia(item) {
     const mem = memoryMediaUrls[item.id] || {};
-    const imageUrl = mem.imageUrl || item.externalImageUrl || '';
+    const imageUrl = mem.imageUrl || item.externalImageUrl || item.imageDataUrl || '';
     const videoUrl = mem.videoUrl || item.externalVideoUrl || '';
     const hasVideo = Boolean(videoUrl || item.hasUploadedVideo || item.hasDemoVideo);
     return { imageUrl, videoUrl, hasVideo };
@@ -763,6 +803,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     applySiteTheme(getSiteTheme());
     applySocialAndWaLinks();
     await loadAllMediaFromIDB();
+    if (typeof renderCatalog === 'function') renderCatalog();
+    if (typeof renderAdminInventoryTable === 'function') renderAdminInventoryTable();
     renderCart();
 
     const lockIcon = document.getElementById('admin-lock-icon');

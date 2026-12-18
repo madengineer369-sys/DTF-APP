@@ -17,7 +17,7 @@ function handleAdminImageSelect(event) {
         const img = new Image();
         img.onload = function() {
             const canvas = document.createElement('canvas');
-            const maxDim = 700;
+            const maxDim = 640;
             let w = img.width;
             let h = img.height;
             if (w > maxDim || h > maxDim) {
@@ -28,7 +28,12 @@ function handleAdminImageSelect(event) {
             canvas.height = h;
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, w, h);
-            adminTempImageDataUrl = canvas.toDataURL('image/png', 0.9);
+            let encoded = canvas.toDataURL('image/webp', 0.86);
+            if (!encoded.startsWith('data:image/webp') || encoded.length > 260000) {
+                const pngUrl = canvas.toDataURL('image/png', 0.88);
+                encoded = (pngUrl.length < encoded.length || !encoded.startsWith('data:image/webp')) ? pngUrl : encoded;
+            }
+            adminTempImageDataUrl = encoded;
             switchAdminPreviewMedia('image');
             updateAdminLivePreview();
             showToast('Sticker Image ready for preview!');
@@ -158,11 +163,20 @@ async function handleAdminPublishSticker(event) {
     }
 
     const newId = 'DTF-' + Date.now();
+    showToast('Publishing sticker & syncing media...');
+
+    let cloudMedia = { imageUrl: '', videoUrl: '' };
+    if (typeof uploadMediaToSupabaseStorage === 'function') {
+        cloudMedia = await uploadMediaToSupabaseStorage(newId, adminTempImageDataUrl, adminTempVideoBlob);
+    }
+
+    const resolvedImgUrl = cloudMedia.imageUrl || imgUrlInput || finalImage;
+    const resolvedVidUrl = cloudMedia.videoUrl || vidUrlInput || '';
 
     await saveMediaToIDB(newId, finalImage, adminTempVideoBlob);
     memoryMediaUrls[newId] = {
         imageUrl: finalImage,
-        videoUrl: adminTempVideoObjUrl || vidUrlInput || ''
+        videoUrl: adminTempVideoObjUrl || resolvedVidUrl || ''
     };
 
     const newProduct = {
@@ -173,24 +187,25 @@ async function handleAdminPublishSticker(event) {
         paint: paint,
         price: price,
         badge: badge,
-        externalImageUrl: imgUrlInput || '',
-        externalVideoUrl: vidUrlInput || '',
-        hasUploadedVideo: Boolean(adminTempVideoBlob || vidUrlInput)
+        externalImageUrl: resolvedImgUrl,
+        imageDataUrl: finalImage.startsWith('data:') ? finalImage : '',
+        externalVideoUrl: resolvedVidUrl,
+        hasUploadedVideo: Boolean(adminTempVideoBlob || resolvedVidUrl)
     };
 
     dtfProducts.unshift(newProduct);
     saveCatalogToStorage();
 
     if (typeof syncProductToSupabase === 'function') {
-        syncProductToSupabase(newProduct);
+        await syncProductToSupabase(newProduct);
     }
 
     resetAdminUploadForm();
     renderAdminInventoryTable();
-    showToast(`Published "${title}"! Navigating to Customer Website in a moment...`);
+    showToast(`Published "${title}"! Reflecting on Storefront...`);
     setTimeout(() => {
-        window.location.href = 'list.html';
-    }, 1200);
+        window.location.href = `index.html?published=${encodeURIComponent(newId)}`;
+    }, 900);
 }
 
 function resetAdminUploadForm() {
