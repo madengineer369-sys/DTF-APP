@@ -187,7 +187,7 @@
                             <span class="text-xs text-[#F2F5F6]/65">Owner: Rajshekhar Chaurasiya</span>
                         </div>
                         <h2 class="text-xl sm:text-3xl font-black mt-1 chrome-heading">Manual DTF Sticker <span class="accent-emerald">Listing Studio</span></h2>
-                        <p class="text-xs text-[#F2F5F6]/75 mt-0.5">Upload your DTF sticker image &amp; video below. Once published, it immediately appears on the User Website!</p>
+                        <p class="text-xs text-[#F2F5F6]/75 mt-0.5">Upload your primary &amp; second DTF sticker images below. Once published, they immediately appear on the User Website!</p>
                     </div>
                 </div>
 
@@ -214,53 +214,50 @@
                         <span class="text-[11px] text-[#FDBE9A] font-semibold">* Shows immediately on Storefront</span>
                     </div>
 
-                    <!-- Media Upload Row: DTF Sticker Image + Video -->
+                    <!-- Media Upload Row: Primary Image + Second Image -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         
-                        <!-- Upload Box A: DTF Sticker Image -->
+                        <!-- Upload Box A: Primary DTF Sticker Image -->
                         <div class="bg-[#011016]/75 border-2 border-dashed border-white/20 hover:border-[#0CD56F] rounded-2xl p-4 flex flex-col justify-between space-y-3 transition">
                             <div>
                                 <div class="flex items-center justify-between mb-1">
-                                    <span class="text-xs font-extrabold text-[#0CD56F] uppercase"><i class="fa-solid fa-image mr-1"></i> Step A: Sticker Image *</span>
+                                    <span class="text-xs font-extrabold text-[#0CD56F] uppercase"><i class="fa-solid fa-image mr-1"></i> Step A: Primary Image *</span>
                                     <span class="text-[10px] text-[#F2F5F6]/55">PNG / JPG / WebP</span>
                                 </div>
-                                <p class="text-[11px] text-[#F2F5F6]/65 leading-relaxed">Upload your DTF sticker artwork or printed transfer photo.</p>
+                                <p class="text-[11px] text-[#F2F5F6]/65 leading-relaxed">Upload your main DTF sticker artwork or front print photo.</p>
                             </div>
 
                             <label for="admin-img-file" class="cursor-pointer py-4 px-3 rounded-xl bg-[#071A21] hover:bg-[#0A222B] border border-white/14 text-center transition flex flex-col items-center justify-center gap-1.5">
                                 <i class="fa-solid fa-file-image text-2xl text-[#0CD56F]"></i>
-                                <span id="admin-img-filename" class="text-xs font-bold text-[#F2F5F6] break-all">Click to Choose Image File</span>
+                                <span id="admin-img-filename" class="text-xs font-bold text-[#F2F5F6] break-all">Click to Choose Image 1</span>
                                 <span class="text-[10px] text-[#F2F5F6]/55">Auto-compressed for fast loading</span>
                             </label>
                             <input id="admin-img-file" onchange="handleAdminImageSelect(event)" type="file" accept="image/*" class="hidden">
 
                             <div>
-                                <input id="admin-img-url" oninput="updateAdminLivePreview()" type="url" placeholder="Or paste direct Image URL (optional)" class="w-full px-3 py-1.5 rounded-lg bg-[#011016] border border-white/14 text-[11px] text-[#F2F5F6] placeholder-[#F2F5F6]/45 focus:outline-none focus:border-[#0CD56F]">
+                                <input id="admin-img-url" oninput="updateAdminLivePreview()" type="url" placeholder="Or paste Image 1 URL (optional)" class="w-full px-3 py-1.5 rounded-lg bg-[#011016] border border-white/14 text-[11px] text-[#F2F5F6] placeholder-[#F2F5F6]/45 focus:outline-none focus:border-[#0CD56F]">
                             </div>
                         </div>
 
-                        <!-- Upload Box B: DTF Sticker Video -->
+                        <!-- Upload Box B: Second DTF Sticker Image -->
                         <div class="bg-[#011016]/75 border-2 border-dashed border-white/20 hover:border-[#FDBE9A] rounded-2xl p-4 flex flex-col justify-between space-y-3 transition">
                             <div>
                                 <div class="flex items-center justify-between mb-1">
-                                    <span class="text-xs font-extrabold text-[#FDBE9A] uppercase"><i class="fa-solid fa-film mr-1"></i> Step B: Sticker Video</span>
-                                    <span class="text-[10px] text-[#F2F5F6]/55">MP4 / WebM / MOV</span>
+                                    <span class="text-xs font-extrabold text-[#FDBE9A] uppercase"><i class="fa-solid fa-images mr-1"></i> Step B: Second Image</span>
+                                    <span class="text-[10px] text-[#F2F5F6]/55">PNG / JPG / WebP</span>
                                 </div>
-                                <p class="text-[11px] text-[#F2F5F6]/65 leading-relaxed">Upload a short video showing the sticker quality, peel, or heat press.</p>
+                                <p class="text-[11px] text-[#F2F5F6]/65 leading-relaxed">Upload a second angle, cloth mockup, or close-up detail photo (optional).</p>
                             </div>
 
-                            <label for="admin-vid-file" class="cursor-pointer py-4 px-3 rounded-xl bg-[#071A21] hover:bg-[#0A222B] border border-white/14 text-center transition flex flex-col items-center justify-center gap-1.5">
-                                <i class="fa-solid fa-video text-2xl text-[#FDBE9A]"></i>
-                                <span id="admin-vid-filename" class="text-xs font-bold text-[#F2F5F6] break-all">Click to Choose Video File</span>
-                                <span class="text-[10px] text-[#F2F5F6]/55">Saved in Browser IndexedDB</span>
+                            <label for="admin-img2-file" class="cursor-pointer py-4 px-3 rounded-xl bg-[#071A21] hover:bg-[#0A222B] border border-white/14 text-center transition flex flex-col items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-file-image text-2xl text-[#FDBE9A]"></i>
+                                <span id="admin-img2-filename" class="text-xs font-bold text-[#F2F5F6] break-all">Click to Choose Image 2</span>
+                                <span class="text-[10px] text-[#F2F5F6]/55">Auto-compressed &amp; synced</span>
                             </label>
-                            <input id="admin-vid-file" onchange="handleAdminVideoSelect(event)" type="file" accept="video/mp4,video/webm,video/quicktime,video/*" class="hidden">
+                            <input id="admin-img2-file" onchange="handleAdminImage2Select(event)" type="file" accept="image/*" class="hidden">
 
-                            <div class="flex items-center gap-1.5">
-                                <input id="admin-vid-url" oninput="updateAdminLivePreview()" type="url" placeholder="Or paste MP4 Video URL" class="w-full px-3 py-1.5 rounded-lg bg-[#011016] border border-white/14 text-[11px] text-[#F2F5F6] placeholder-[#F2F5F6]/45 focus:outline-none focus:border-[#0CD56F]">
-                                <button type="button" onclick="generateDemoCanvasVideoForAdmin()" title="Generate a sample Peel/Press Video to test immediately" class="px-2.5 py-1.5 rounded-lg btn-chrome-secondary text-[10px] font-black shrink-0">
-                                    Auto Demo Video
-                                </button>
+                            <div>
+                                <input id="admin-img2-url" oninput="updateAdminLivePreview()" type="url" placeholder="Or paste Image 2 URL (optional)" class="w-full px-3 py-1.5 rounded-lg bg-[#011016] border border-white/14 text-[11px] text-[#F2F5F6] placeholder-[#F2F5F6]/45 focus:outline-none focus:border-[#FDBE9A]">
                             </div>
                         </div>
 
@@ -348,8 +345,8 @@
                             <i class="fa-solid fa-wand-magic-sparkles"></i> Live Customer Card Preview
                         </span>
                         <div class="flex bg-[#011016] p-1 rounded-lg border border-white/14 text-[11px]">
-                            <button type="button" id="adm-prev-tab-img" onclick="switchAdminPreviewMedia('image')" class="px-2.5 py-1 rounded btn-chrome-primary font-black">Image</button>
-                            <button type="button" id="adm-prev-tab-vid" onclick="switchAdminPreviewMedia('video')" class="px-2.5 py-1 rounded text-[#F2F5F6]/70 hover:text-[#F2F5F6] font-semibold">Video</button>
+                            <button type="button" id="adm-prev-tab-img" onclick="switchAdminPreviewMedia('image')" class="px-2.5 py-1 rounded btn-chrome-primary font-black">Image 1</button>
+                            <button type="button" id="adm-prev-tab-img2" onclick="switchAdminPreviewMedia('image2')" class="px-2.5 py-1 rounded text-[#F2F5F6]/70 hover:text-[#F2F5F6] font-semibold">Image 2</button>
                         </div>
                     </div>
 
@@ -358,13 +355,12 @@
                             <span id="adm-prev-badge" class="absolute top-3 left-3 z-10 px-2.5 py-0.5 rounded-full badge-chrome-peach text-[10px] font-black">New Arrival</span>
                             <span id="adm-prev-cat" class="absolute top-3 right-3 z-10 px-2 py-0.5 rounded-md bg-[#011016]/90 border border-white/14 text-[10px] font-semibold text-[#F2F5F6]">Streetwear</span>
 
-                            <img id="adm-prev-img-el" src="" alt="Admin Preview" class="max-h-44 w-auto object-contain rounded drop-shadow-xl hidden" />
+                            <img id="adm-prev-img-el" src="" alt="Admin Preview Image 1" class="max-h-44 w-auto object-contain rounded drop-shadow-xl hidden" />
+                            <img id="adm-prev-img2-el" src="" alt="Admin Preview Image 2" class="max-h-44 w-auto object-contain rounded drop-shadow-xl hidden" />
                             <div id="adm-prev-placeholder" class="text-center text-[#F2F5F6]/50 space-y-1">
                                 <i class="fa-solid fa-image text-3xl text-[#0CD56F]/60"></i>
-                                <p class="text-[11px]">Upload an image to preview</p>
+                                <p id="adm-prev-placeholder-text" class="text-[11px]">Upload Image 1 to preview</p>
                             </div>
-
-                            <video id="adm-prev-vid-el" controls muted loop playsinline class="w-full h-full object-cover rounded-lg hidden"></video>
                         </div>
 
                         <div class="p-4 space-y-3">
@@ -411,7 +407,7 @@
                     <table class="w-full text-left border-collapse text-xs sm:text-sm">
                         <thead>
                             <tr class="border-b border-white/14 text-[#F2F5F6]/65 uppercase text-[11px]">
-                                <th class="py-3 px-3">Media (Img/Video)</th>
+                                <th class="py-3 px-3">Media (Images)</th>
                                 <th class="py-3 px-3">Sticker Name &amp; Category</th>
                                 <th class="py-3 px-3">Dimension &amp; Paint</th>
                                 <th class="py-3 px-3">Price (₹ INR)</th>

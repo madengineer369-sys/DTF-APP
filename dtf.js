@@ -29,16 +29,18 @@ function openMediaDB() {
     });
 }
 
-async function saveMediaToIDB(productId, imageDataUrl, videoBlob) {
+async function saveMediaToIDB(productId, imageDataUrl, image2OrVideo) {
     try {
         const db = await openMediaDB();
+        const isSecondImageStr = typeof image2OrVideo === 'string';
         return new Promise((resolve, reject) => {
             const tx = db.transaction(MEDIA_STORE, 'readwrite');
             const store = tx.objectStore(MEDIA_STORE);
             store.put({
                 id: productId,
                 imageDataUrl: imageDataUrl || '',
-                videoBlob: videoBlob || null
+                image2DataUrl: isSecondImageStr ? image2OrVideo : '',
+                videoBlob: !isSecondImageStr && image2OrVideo ? image2OrVideo : null
             });
             tx.oncomplete = () => resolve(true);
             tx.onerror = (err) => reject(err);
@@ -60,6 +62,7 @@ async function loadAllMediaFromIDB() {
                 records.forEach(rec => {
                     memoryMediaUrls[rec.id] = {
                         imageUrl: rec.imageDataUrl || '',
+                        image2Url: rec.image2DataUrl || '',
                         videoUrl: rec.videoBlob ? URL.createObjectURL(rec.videoBlob) : ''
                     };
                 });
@@ -161,15 +164,16 @@ function saveCatalogToStorage() {
         // Fallback if huge inline data URLs hit localStorage quota; IndexedDB still holds media
         try {
             const slimCatalog = dtfProducts.map(item => {
-                if (item.imageDataUrl && item.imageDataUrl.length > 40000) {
-                    const copy = Object.assign({}, item);
+                const copy = Object.assign({}, item);
+                if (copy.imageDataUrl && copy.imageDataUrl.length > 40000) {
                     delete copy.imageDataUrl;
-                    if (copy.externalImageUrl && copy.externalImageUrl.startsWith('data:')) {
-                        copy.externalImageUrl = '';
-                    }
-                    return copy;
+                    if (copy.externalImageUrl && copy.externalImageUrl.startsWith('data:')) copy.externalImageUrl = '';
                 }
-                return item;
+                if (copy.image2DataUrl && copy.image2DataUrl.length > 40000) {
+                    delete copy.image2DataUrl;
+                    if (copy.externalImage2Url && copy.externalImage2Url.startsWith('data:')) copy.externalImage2Url = '';
+                }
+                return copy;
             });
             localStorage.setItem('blackstone_dtf_catalog', JSON.stringify(slimCatalog));
         } catch (e2) {
@@ -204,9 +208,11 @@ let isAdminUnlocked = sessionStorage.getItem('blackstone_admin_unlocked') === 't
 function getResolvedProductMedia(item) {
     const mem = memoryMediaUrls[item.id] || {};
     const imageUrl = mem.imageUrl || item.externalImageUrl || item.imageDataUrl || '';
+    const image2Url = mem.image2Url || item.externalImage2Url || item.image2DataUrl || '';
     const videoUrl = mem.videoUrl || item.externalVideoUrl || '';
+    const hasSecondImage = Boolean(image2Url);
     const hasVideo = Boolean(videoUrl || item.hasUploadedVideo || item.hasDemoVideo);
-    return { imageUrl, videoUrl, hasVideo };
+    return { imageUrl, image2Url, hasSecondImage, videoUrl, hasVideo };
 }
 
 function createSyntheticDtfDemoVideoBlob(titleText, paintText) {
@@ -310,9 +316,18 @@ async function openMediaLightbox(productId, initialTab) {
         }
     }
 
+    const img2TabBtn = document.getElementById('lb-tab-img2');
+    if (img2TabBtn) {
+        if (media.hasSecondImage) {
+            img2TabBtn.classList.remove('hidden');
+        } else {
+            img2TabBtn.classList.add('hidden');
+        }
+    }
+
     const vidTabBtn = document.getElementById('lb-tab-vid');
     if (vidTabBtn) {
-        if (media.hasVideo) {
+        if (!media.hasSecondImage && media.hasVideo) {
             vidTabBtn.classList.remove('hidden');
         } else {
             vidTabBtn.classList.add('hidden');
@@ -335,7 +350,13 @@ async function openMediaLightbox(productId, initialTab) {
         modal.classList.add('flex');
     }
 
-    await switchLightboxTab(initialTab === 'video' && media.hasVideo ? 'video' : 'image');
+    if (initialTab === 'image2' && media.hasSecondImage) {
+        await switchLightboxTab('image2');
+    } else if (initialTab === 'video' && media.hasVideo) {
+        await switchLightboxTab('video');
+    } else {
+        await switchLightboxTab('image');
+    }
 }
 
 async function switchLightboxTab(tab) {
@@ -344,36 +365,56 @@ async function switchLightboxTab(tab) {
     const vidContainer = document.getElementById('lb-vid-container');
     const videoPlayer = document.getElementById('lb-video-player');
     const tabImgBtn = document.getElementById('lb-tab-img');
+    const tabImg2Btn = document.getElementById('lb-tab-img2');
     const tabVidBtn = document.getElementById('lb-tab-vid');
 
-    if (!imgContainer || !vidContainer || !videoPlayer || !tabImgBtn || !tabVidBtn) return;
+    if (!imgContainer || !vidContainer || !videoPlayer || !tabImgBtn) return;
 
-    if (tab === 'video') {
-        tabVidBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-black btn-chrome-secondary flex items-center gap-1.5';
-        tabImgBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-[#071A21]/90 text-[#F2F5F6] border border-white/15 hover:border-white/30 flex items-center gap-1.5 transition';
+    const inactiveCls = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-[#071A21]/90 text-[#F2F5F6] border border-white/15 hover:border-white/30 flex items-center gap-1.5 transition';
+    const media = getResolvedProductMedia(activeLightboxItem);
+
+    if (tab === 'image2' && media.image2Url) {
+        if (tabImg2Btn) tabImg2Btn.className = 'px-3 py-1.5 rounded-xl text-xs font-black btn-chrome-secondary flex items-center gap-1.5';
+        tabImgBtn.className = inactiveCls;
+        if (tabVidBtn) tabVidBtn.className = inactiveCls + (tabVidBtn.classList.contains('hidden') ? ' hidden' : '');
+        videoPlayer.pause();
+        vidContainer.classList.add('hidden');
+        vidContainer.classList.remove('flex');
+        imgContainer.innerHTML = `<img src="${media.image2Url}" alt="${activeLightboxItem.name} - Image 2" class="max-h-80 w-auto object-contain rounded-xl shadow-2xl" />`;
+        imgContainer.classList.remove('hidden');
+    } else if (tab === 'video') {
+        if (tabVidBtn) tabVidBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-black btn-chrome-secondary flex items-center gap-1.5';
+        tabImgBtn.className = inactiveCls;
+        if (tabImg2Btn) tabImg2Btn.className = inactiveCls + (tabImg2Btn.classList.contains('hidden') ? ' hidden' : '');
         imgContainer.classList.add('hidden');
         vidContainer.classList.remove('hidden');
         vidContainer.classList.add('flex');
 
-        let media = getResolvedProductMedia(activeLightboxItem);
-        if (!media.videoUrl && activeLightboxItem.hasDemoVideo) {
+        let resolved = media;
+        if (!resolved.videoUrl && activeLightboxItem.hasDemoVideo) {
             const blob = await createSyntheticDtfDemoVideoBlob(activeLightboxItem.name, activeLightboxItem.paint);
             if (blob) {
                 memoryMediaUrls[activeLightboxItem.id] = memoryMediaUrls[activeLightboxItem.id] || {};
                 memoryMediaUrls[activeLightboxItem.id].videoUrl = URL.createObjectURL(blob);
-                media = getResolvedProductMedia(activeLightboxItem);
+                resolved = getResolvedProductMedia(activeLightboxItem);
             }
         }
-        if (media.videoUrl) {
-            videoPlayer.src = media.videoUrl;
+        if (resolved.videoUrl) {
+            videoPlayer.src = resolved.videoUrl;
             videoPlayer.play().catch(() => {});
         }
     } else {
         tabImgBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-black btn-chrome-primary flex items-center gap-1.5';
-        tabVidBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-[#071A21]/90 text-[#F2F5F6] border border-white/15 hover:border-white/30 flex items-center gap-1.5 transition';
+        if (tabImg2Btn) tabImg2Btn.className = inactiveCls + (tabImg2Btn.classList.contains('hidden') ? ' hidden' : '');
+        if (tabVidBtn) tabVidBtn.className = inactiveCls + (tabVidBtn.classList.contains('hidden') ? ' hidden' : '');
         videoPlayer.pause();
         vidContainer.classList.add('hidden');
         vidContainer.classList.remove('flex');
+        if (media.imageUrl) {
+            imgContainer.innerHTML = `<img src="${media.imageUrl}" alt="${activeLightboxItem.name}" class="max-h-80 w-auto object-contain rounded-xl shadow-2xl" />`;
+        } else {
+            imgContainer.innerHTML = `<div class="scale-150">${activeLightboxItem.svgGraphic || ''}</div>`;
+        }
         imgContainer.classList.remove('hidden');
     }
 }

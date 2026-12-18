@@ -91,7 +91,12 @@ function renderCatalog() {
         const activeMode = cardActiveMediaTab[item.id] || 'image';
 
         let visualContent = '';
-        if (activeMode === 'video' && media.videoUrl) {
+        if (activeMode === 'image2' && media.image2Url) {
+            visualContent = `
+                <img src="${media.image2Url}" alt="${item.name} - View 2" loading="eager" onclick="openMediaLightbox('${item.id}', 'image2')" onerror="this.classList.add('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');" class="max-h-44 max-w-full w-auto h-auto object-contain rounded drop-shadow-xl cursor-pointer group-hover:scale-105 transition-transform duration-300 relative z-[1]" />
+                <div onclick="openMediaLightbox('${item.id}', 'image2')" class="hidden cursor-pointer group-hover:scale-110 transition-transform duration-300">${item.svgGraphic || '<div class=\"text-center text-xs text-[#F2F5F6]/60\"><i class=\"fa-solid fa-image text-2xl text-[#FDBE9A] block mb-1\"></i>Image 2 Ready</div>'}</div>
+            `;
+        } else if (activeMode === 'video' && media.videoUrl) {
             visualContent = `<video src="${media.videoUrl}" controls autoplay muted loop playsinline class="w-full h-full object-cover rounded-xl shadow-lg"></video>`;
         } else if (media.imageUrl) {
             visualContent = `
@@ -105,14 +110,23 @@ function renderCatalog() {
         return `
             <div class="chrome-card rounded-2xl flex flex-col justify-between group">
                 <div>
-                    <!-- Visual Sticker Preview Area (Supports Photo & Video Toggle) -->
+                    <!-- Visual Sticker Preview Area (Supports Image 1 & Image 2 Toggle) -->
                     <div class="relative h-52 ${bgClass} flex items-center justify-center p-3 transition-colors border-b border-white/10">
                         <span class="absolute top-3 left-3 z-10 px-2.5 py-0.5 rounded-full badge-chrome-peach text-[10px] font-black tracking-wide">
                             ${item.badge}
                         </span>
 
-                        <!-- Photo / Video Switcher Pill on Card -->
-                        ${media.hasVideo ? `
+                        <!-- Photo 1 / Photo 2 Switcher Pill on Card -->
+                        ${media.hasSecondImage ? `
+                            <div class="absolute bottom-2.5 left-2.5 z-10 flex items-center bg-[#011016]/90 border border-white/15 rounded-lg p-0.5 text-[10px] backdrop-blur-md">
+                                <button onclick="toggleCardMediaView('${item.id}', 'image')" class="px-2 py-0.5 rounded font-black transition ${activeMode !== 'image2' ? 'btn-chrome-primary' : 'text-[#F2F5F6]/70 hover:text-[#F2F5F6]'}">
+                                    <i class="fa-solid fa-image mr-1"></i>Img 1
+                                </button>
+                                <button onclick="toggleCardMediaView('${item.id}', 'image2')" class="px-2 py-0.5 rounded font-black transition flex items-center gap-1 ${activeMode === 'image2' ? 'btn-chrome-secondary' : 'text-[#FDBE9A] hover:text-[#F2F5F6]'}">
+                                    <i class="fa-solid fa-images"></i>Img 2
+                                </button>
+                            </div>
+                        ` : (media.hasVideo ? `
                             <div class="absolute bottom-2.5 left-2.5 z-10 flex items-center bg-[#011016]/90 border border-white/15 rounded-lg p-0.5 text-[10px] backdrop-blur-md">
                                 <button onclick="toggleCardMediaView('${item.id}', 'image')" class="px-2 py-0.5 rounded font-black transition ${activeMode === 'image' ? 'btn-chrome-primary' : 'text-[#F2F5F6]/70 hover:text-[#F2F5F6]'}">
                                     <i class="fa-solid fa-image mr-1"></i>Photo
@@ -121,7 +135,7 @@ function renderCatalog() {
                                     <i class="fa-solid fa-play"></i>Video
                                 </button>
                             </div>
-                        ` : ''}
+                        ` : '')}
 
                         <!-- Fullscreen Zoom Button -->
                         <button onclick="openMediaLightbox('${item.id}', '${activeMode}')" title="Expand Photo & Video" class="absolute bottom-2.5 right-2.5 z-10 w-7 h-7 rounded-lg bg-[#011016]/85 hover:bg-[#0A222B] text-[#F2F5F6]/80 hover:text-[#0CD56F] border border-white/15 flex items-center justify-center text-xs transition">

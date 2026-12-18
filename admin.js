@@ -3,96 +3,95 @@
 // =========================================================================
 
 let adminTempImageDataUrl = '';
-let adminTempVideoBlob = null;
-let adminTempVideoObjUrl = '';
+let adminTempImage2DataUrl = '';
+let adminActivePreviewTab = 'image';
 
-function handleAdminImageSelect(event) {
+/** Compress an uploaded image file to a lightweight WebP/PNG data URL. */
+function compressImageFileToDataUrl(file) {
+    return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = new Image();
+            img.onload = function() {
+                const canvas = document.createElement('canvas');
+                const maxDim = 640;
+                let w = img.width;
+                let h = img.height;
+                if (w > maxDim || h > maxDim) {
+                    if (w > h) { h = Math.round(h * (maxDim / w)); w = maxDim; }
+                    else { w = Math.round(w * (maxDim / h)); h = maxDim; }
+                }
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, w, h);
+                let encoded = canvas.toDataURL('image/webp', 0.86);
+                if (!encoded.startsWith('data:image/webp') || encoded.length > 260000) {
+                    const pngUrl = canvas.toDataURL('image/png', 0.88);
+                    encoded = (pngUrl.length < encoded.length || !encoded.startsWith('data:image/webp')) ? pngUrl : encoded;
+                }
+                resolve(encoded);
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    });
+}
+
+async function handleAdminImageSelect(event) {
     const file = event.target.files[0];
     if (!file) return;
     const nameEl = document.getElementById('admin-img-filename');
     if (nameEl) nameEl.textContent = file.name;
 
-    const reader = new FileReader();
-    reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-            const canvas = document.createElement('canvas');
-            const maxDim = 640;
-            let w = img.width;
-            let h = img.height;
-            if (w > maxDim || h > maxDim) {
-                if (w > h) { h = Math.round(h * (maxDim / w)); w = maxDim; }
-                else { w = Math.round(w * (maxDim / h)); h = maxDim; }
-            }
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
-            let encoded = canvas.toDataURL('image/webp', 0.86);
-            if (!encoded.startsWith('data:image/webp') || encoded.length > 260000) {
-                const pngUrl = canvas.toDataURL('image/png', 0.88);
-                encoded = (pngUrl.length < encoded.length || !encoded.startsWith('data:image/webp')) ? pngUrl : encoded;
-            }
-            adminTempImageDataUrl = encoded;
-            switchAdminPreviewMedia('image');
-            updateAdminLivePreview();
-            showToast('Sticker Image ready for preview!');
-        };
-        img.src = e.target.result;
-    };
-    reader.readAsDataURL(file);
+    adminTempImageDataUrl = await compressImageFileToDataUrl(file);
+    switchAdminPreviewMedia('image');
+    updateAdminLivePreview();
+    showToast('Primary Image (Image 1) ready for preview!');
 }
 
-function handleAdminVideoSelect(event) {
+async function handleAdminImage2Select(event) {
     const file = event.target.files[0];
     if (!file) return;
-    const nameEl = document.getElementById('admin-vid-filename');
+    const nameEl = document.getElementById('admin-img2-filename');
     if (nameEl) nameEl.textContent = file.name;
-    adminTempVideoBlob = file;
-    if (adminTempVideoObjUrl) URL.revokeObjectURL(adminTempVideoObjUrl);
-    adminTempVideoObjUrl = URL.createObjectURL(file);
-    switchAdminPreviewMedia('video');
-    updateAdminLivePreview();
-    showToast('Sticker Video loaded into preview!');
-}
 
-async function generateDemoCanvasVideoForAdmin() {
-    const title = document.getElementById('admin-title')?.value || 'BLACKSTONE DTF';
-    const paint = document.getElementById('admin-paint')?.value || '3D Puff Ink';
-    showToast('Generating Peel & Press Demo Video...');
-    const blob = await createSyntheticDtfDemoVideoBlob(title, paint);
-    if (blob) {
-        adminTempVideoBlob = blob;
-        if (adminTempVideoObjUrl) URL.revokeObjectURL(adminTempVideoObjUrl);
-        adminTempVideoObjUrl = URL.createObjectURL(blob);
-        const nameEl = document.getElementById('admin-vid-filename');
-        if (nameEl) nameEl.textContent = 'dtf-peel-demo.webm (Generated)';
-        switchAdminPreviewMedia('video');
-        updateAdminLivePreview();
-        showToast('Demo Video generated! Check the Live Preview on the right.');
-    }
+    adminTempImage2DataUrl = await compressImageFileToDataUrl(file);
+    switchAdminPreviewMedia('image2');
+    updateAdminLivePreview();
+    showToast('Second Image (Image 2) ready for preview!');
 }
 
 function switchAdminPreviewMedia(mode) {
+    adminActivePreviewTab = mode === 'image2' ? 'image2' : 'image';
     const tabImg = document.getElementById('adm-prev-tab-img');
-    const tabVid = document.getElementById('adm-prev-tab-vid');
+    const tabImg2 = document.getElementById('adm-prev-tab-img2');
     const imgEl = document.getElementById('adm-prev-img-el');
-    const vidEl = document.getElementById('adm-prev-vid-el');
+    const img2El = document.getElementById('adm-prev-img2-el');
     const placeholder = document.getElementById('adm-prev-placeholder');
+    const placeholderText = document.getElementById('adm-prev-placeholder-text');
 
-    if (!tabImg || !tabVid || !imgEl || !vidEl || !placeholder) return;
+    if (!tabImg || !tabImg2 || !imgEl || !img2El || !placeholder) return;
 
-    if (mode === 'video') {
-        tabVid.className = 'px-2.5 py-1 rounded btn-chrome-secondary font-black';
+    if (adminActivePreviewTab === 'image2') {
+        tabImg2.className = 'px-2.5 py-1 rounded btn-chrome-secondary font-black';
         tabImg.className = 'px-2.5 py-1 rounded text-[#F2F5F6]/70 hover:text-[#F2F5F6] font-semibold';
         imgEl.classList.add('hidden');
-        placeholder.classList.add('hidden');
-        vidEl.classList.remove('hidden');
+        const url2Input = document.getElementById('admin-img2-url')?.value.trim() || '';
+        const activeImg2 = adminTempImage2DataUrl || url2Input;
+        if (activeImg2) {
+            img2El.src = activeImg2;
+            img2El.classList.remove('hidden');
+            placeholder.classList.add('hidden');
+        } else {
+            img2El.classList.add('hidden');
+            placeholder.classList.remove('hidden');
+            if (placeholderText) placeholderText.textContent = 'Upload Image 2 to preview';
+        }
     } else {
         tabImg.className = 'px-2.5 py-1 rounded btn-chrome-primary font-black';
-        tabVid.className = 'px-2.5 py-1 rounded text-[#F2F5F6]/70 hover:text-[#F2F5F6] font-semibold';
-        vidEl.classList.add('hidden');
-        vidEl.pause();
+        tabImg2.className = 'px-2.5 py-1 rounded text-[#F2F5F6]/70 hover:text-[#F2F5F6] font-semibold';
+        img2El.classList.add('hidden');
         const urlInput = document.getElementById('admin-img-url')?.value.trim() || '';
         const activeImg = adminTempImageDataUrl || urlInput;
         if (activeImg) {
@@ -102,6 +101,7 @@ function switchAdminPreviewMedia(mode) {
         } else {
             imgEl.classList.add('hidden');
             placeholder.classList.remove('hidden');
+            if (placeholderText) placeholderText.textContent = 'Upload Image 1 to preview';
         }
     }
 }
@@ -113,8 +113,6 @@ function updateAdminLivePreview() {
     const paint = document.getElementById('admin-paint')?.value.trim() || 'Matte CMYK+White Ink';
     const price = document.getElementById('admin-price')?.value || '99';
     const badge = document.getElementById('admin-badge')?.value.trim() || 'New Arrival';
-    const imgUrlInput = document.getElementById('admin-img-url')?.value.trim() || '';
-    const vidUrlInput = document.getElementById('admin-vid-url')?.value.trim() || '';
 
     const titleEl = document.getElementById('adm-prev-title');
     if (titleEl) titleEl.textContent = title;
@@ -129,20 +127,7 @@ function updateAdminLivePreview() {
     const badgeEl = document.getElementById('adm-prev-badge');
     if (badgeEl) badgeEl.textContent = badge;
 
-    const imgEl = document.getElementById('adm-prev-img-el');
-    const placeholder = document.getElementById('adm-prev-placeholder');
-    const chosenImg = adminTempImageDataUrl || imgUrlInput;
-    if (chosenImg && imgEl && placeholder && document.getElementById('adm-prev-vid-el')?.classList.contains('hidden')) {
-        imgEl.src = chosenImg;
-        imgEl.classList.remove('hidden');
-        placeholder.classList.add('hidden');
-    }
-
-    const vidEl = document.getElementById('adm-prev-vid-el');
-    const chosenVid = adminTempVideoObjUrl || vidUrlInput;
-    if (chosenVid && vidEl && vidEl.src !== chosenVid) {
-        vidEl.src = chosenVid;
-    }
+    switchAdminPreviewMedia(adminActivePreviewTab);
 }
 
 async function handleAdminPublishSticker(event) {
@@ -154,29 +139,31 @@ async function handleAdminPublishSticker(event) {
     const price = parseInt(document.getElementById('admin-price')?.value || '99', 10);
     const badge = document.getElementById('admin-badge')?.value.trim() || 'New Arrival';
     const imgUrlInput = document.getElementById('admin-img-url')?.value.trim() || '';
-    const vidUrlInput = document.getElementById('admin-vid-url')?.value.trim() || '';
+    const img2UrlInput = document.getElementById('admin-img2-url')?.value.trim() || '';
 
     const finalImage = adminTempImageDataUrl || imgUrlInput;
+    const finalImage2 = adminTempImage2DataUrl || img2UrlInput;
     if (!finalImage) {
-        showToast('Please upload a DTF Sticker Image (or enter an Image URL) first!');
+        showToast('Please upload Primary Image (Image 1) or enter an Image URL first!');
         return;
     }
 
     const newId = 'DTF-' + Date.now();
     showToast('Publishing sticker & syncing media...');
 
-    let cloudMedia = { imageUrl: '', videoUrl: '' };
+    let cloudMedia = { imageUrl: '', image2Url: '' };
     if (typeof uploadMediaToSupabaseStorage === 'function') {
-        cloudMedia = await uploadMediaToSupabaseStorage(newId, adminTempImageDataUrl, adminTempVideoBlob);
+        cloudMedia = await uploadMediaToSupabaseStorage(newId, adminTempImageDataUrl, adminTempImage2DataUrl);
     }
 
     const resolvedImgUrl = cloudMedia.imageUrl || imgUrlInput || finalImage;
-    const resolvedVidUrl = cloudMedia.videoUrl || vidUrlInput || '';
+    const resolvedImg2Url = cloudMedia.image2Url || img2UrlInput || finalImage2 || '';
 
-    await saveMediaToIDB(newId, finalImage, adminTempVideoBlob);
+    await saveMediaToIDB(newId, finalImage, finalImage2);
     memoryMediaUrls[newId] = {
         imageUrl: finalImage,
-        videoUrl: adminTempVideoObjUrl || resolvedVidUrl || ''
+        image2Url: finalImage2 || '',
+        videoUrl: ''
     };
 
     const newProduct = {
@@ -189,8 +176,9 @@ async function handleAdminPublishSticker(event) {
         badge: badge,
         externalImageUrl: resolvedImgUrl,
         imageDataUrl: finalImage.startsWith('data:') ? finalImage : '',
-        externalVideoUrl: resolvedVidUrl,
-        hasUploadedVideo: Boolean(adminTempVideoBlob || resolvedVidUrl)
+        externalImage2Url: resolvedImg2Url,
+        image2DataUrl: finalImage2 && finalImage2.startsWith('data:') ? finalImage2 : '',
+        hasSecondImage: Boolean(finalImage2)
     };
 
     dtfProducts.unshift(newProduct);
@@ -212,17 +200,17 @@ function resetAdminUploadForm() {
     const form = document.getElementById('admin-upload-form');
     if (form) form.reset();
     adminTempImageDataUrl = '';
-    adminTempVideoBlob = null;
-    adminTempVideoObjUrl = '';
+    adminTempImage2DataUrl = '';
+    adminActivePreviewTab = 'image';
 
     const imgName = document.getElementById('admin-img-filename');
-    if (imgName) imgName.textContent = 'Click to Choose Image File';
-    const vidName = document.getElementById('admin-vid-filename');
-    if (vidName) vidName.textContent = 'Click to Choose Video File';
+    if (imgName) imgName.textContent = 'Click to Choose Image 1';
+    const img2Name = document.getElementById('admin-img2-filename');
+    if (img2Name) img2Name.textContent = 'Click to Choose Image 2';
     const imgEl = document.getElementById('adm-prev-img-el');
     if (imgEl) imgEl.classList.add('hidden');
-    const vidEl = document.getElementById('adm-prev-vid-el');
-    if (vidEl) vidEl.classList.add('hidden');
+    const img2El = document.getElementById('adm-prev-img2-el');
+    if (img2El) img2El.classList.add('hidden');
     const placeholder = document.getElementById('adm-prev-placeholder');
     if (placeholder) placeholder.classList.remove('hidden');
 
@@ -248,9 +236,9 @@ function renderAdminInventoryTable() {
                                 : `<div class="scale-50">${item.svgGraphic || ''}</div>`
                             }
                         </div>
-                        ${media.hasVideo
-                            ? `<span class="px-2 py-0.5 rounded badge-chrome-peach text-[10px] font-black"><i class="fa-solid fa-video mr-1"></i>Video</span>`
-                            : `<span class="text-[10px] text-[#F2F5F6]/50">Image Only</span>`
+                        ${media.image2Url
+                            ? `<div class="w-10 h-10 rounded-lg checkerboard-dark border border-[#FDBE9A]/40 flex items-center justify-center overflow-hidden shrink-0 p-0.5"><img src="${media.image2Url}" class="max-h-full max-w-full object-contain rounded" alt="${item.name} 2"></div>`
+                            : `<span class="text-[10px] text-[#F2F5F6]/50">1 Image</span>`
                         }
                     </div>
                 </td>

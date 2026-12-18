@@ -86,31 +86,30 @@ async function sendOrderToSupabase(orderData) {
     }
 }
 
-// Helper: Upload data URL or Blob to Supabase Storage bucket ('dtf-artworks')
-async function uploadMediaToSupabaseStorage(productId, imageDataUrl, videoBlob) {
+// Helper: Upload image 1 and optional image 2 data URLs to Supabase Storage ('dtf-artworks')
+async function uploadDataUrlImage(sb, path, imageDataUrl) {
+    if (!imageDataUrl || !imageDataUrl.startsWith('data:')) return '';
+    const res = await fetch(imageDataUrl);
+    const blob = await res.blob();
+    const ext = blob.type && blob.type.includes('webp') ? 'webp' : 'png';
+    const fullPath = `${path}.${ext}`;
+    const { error } = await sb.storage.from('dtf-artworks').upload(fullPath, blob, { upsert: true, contentType: blob.type || 'image/png' });
+    if (!error) {
+        const { data } = sb.storage.from('dtf-artworks').getPublicUrl(fullPath);
+        if (data && data.publicUrl) return data.publicUrl;
+    }
+    return '';
+}
+
+async function uploadMediaToSupabaseStorage(productId, imageDataUrl, image2DataUrl) {
     const sb = getSupabaseClient();
-    const out = { imageUrl: '', videoUrl: '' };
+    const out = { imageUrl: '', image2Url: '' };
     if (!sb) return out;
 
     try {
-        if (imageDataUrl && imageDataUrl.startsWith('data:')) {
-            const res = await fetch(imageDataUrl);
-            const blob = await res.blob();
-            const ext = blob.type && blob.type.includes('webp') ? 'webp' : 'png';
-            const path = `stickers/${productId}.${ext}`;
-            const { error } = await sb.storage.from('dtf-artworks').upload(path, blob, { upsert: true, contentType: blob.type || 'image/png' });
-            if (!error) {
-                const { data } = sb.storage.from('dtf-artworks').getPublicUrl(path);
-                if (data && data.publicUrl) out.imageUrl = data.publicUrl;
-            }
-        }
-        if (videoBlob) {
-            const vPath = `stickers/${productId}-demo.webm`;
-            const { error } = await sb.storage.from('dtf-artworks').upload(vPath, videoBlob, { upsert: true, contentType: videoBlob.type || 'video/webm' });
-            if (!error) {
-                const { data } = sb.storage.from('dtf-artworks').getPublicUrl(vPath);
-                if (data && data.publicUrl) out.videoUrl = data.publicUrl;
-            }
+        out.imageUrl = await uploadDataUrlImage(sb, `stickers/${productId}`, imageDataUrl);
+        if (typeof image2DataUrl === 'string' && image2DataUrl) {
+            out.image2Url = await uploadDataUrlImage(sb, `stickers/${productId}-2`, image2DataUrl);
         }
     } catch (e) {
         console.warn('Supabase storage upload skipped, using inline fallback:', e);
